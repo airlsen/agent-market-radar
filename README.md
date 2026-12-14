@@ -7,6 +7,7 @@ BTC 现货与永续合约市场研究工作台。用 Python 采集公开市场�
 - Binance BTCUSDT 现货：5 分钟价格、成交额与主动成交差；启动时回填最近 24 小时已完成的 K 线。
 - Binance BTCUSDT U 本位永续：当前持仓量（BTC 数量 × 标记价的 USD 估算）、接口 `lastFundingRate`、账户多空比、合约主动成交差。
 - OKX BTC-USDT-SWAP：公开的当前 USD 持仓量、预估资金费率与价格。
+- 「价格与参与度」图支持 4 小时、24 小时、7 天窗口下的 15 分钟 / 1 小时 / 4 小时展示粒度（默认按窗口自动匹配，可手动切换）。
 - 定时采样入库，记录来源、交易所、产品、原始响应、事件时间与收到时间；页面显示采集错误与时间。
 - 不跨交易所直接合并 OI，不把账户多空比当作仓位金额比。
 
@@ -32,11 +33,12 @@ npm install
 npm run dev
 ```
 
-浏览器打开 http://localhost:5173。前端开发服务器代理 `/api` 到本地 Python 服务。可以通过 `RADAR_DB=/path/to/radar.db` 指定 SQLite 文件。接口包括 `/api/health`、`/api/overview`、`/api/history?metric=price&hours=24`。运行 `npm run build` 验证前端构建。
+浏览器打开 http://localhost:5173。前端开发服务器代理 `/api` 到本地 Python 服务。可以通过 `RADAR_DB=/path/to/radar.db` 指定 SQLite 文件。接口包括 `/api/health`、`/api/overview`、`/api/history?metric=price&hours=24`。`/api/history` 的 `hours` 支持 1、4、24、168；`interval` 支持 `raw`（默认，返回原始采样点）、`15m`、`1h`、`4h`（返回按区间汇总的点）。运行 `npm run build` 验证前端构建。
 
 ## 数据口径
 
 - `spot_delta = 2 × 主动买入报价币成交额 − 总报价币成交额`，单位 USDT；这不是链上交易所净流入。
+- 展示汇总口径（`interval=15m/1h/4h`）：价格、资金费率、持仓等存量指标取区间内最后一个采样值，`spot_delta`、`spot_volume`、`perp_delta` 等流量指标为区间合计；采集缺口保留，不插值。
 - Binance `oi_usd` 使用当前 BTC OI × 标记价，标记为 `USD-est`；OKX 使用接口 `oiUsd`。两个数分别展示。
 - Binance `funding_latest` 保留 `premiumIndex.lastFundingRate` 原字段，OKX `funding_estimate` 保留其接口当前值；两者不直接混算，历史结算费率需另外采集。
 - 采集断档、超时及访问限制只记录状态，不用插值生成历史信号。

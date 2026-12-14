@@ -19,6 +19,11 @@ BINANCE = "https://api.binance.com"
 FUTURES = "https://fapi.binance.com"
 OKX = "https://www.okx.com"
 
+# Display buckets for /api/history. "raw" returns the sampled points as collected.
+INTERVALS = {"raw": None, "15m": 15 * 60 * 1000, "1h": 60 * 60 * 1000, "4h": 4 * 60 * 60 * 1000}
+# Flow metrics accumulate over a bucket (net taker imbalance / volume); levels keep the last sample.
+FLOW_METRICS = {"spot_delta", "spot_volume", "perp_delta"}
+
 
 def connection():
     db = sqlite3.connect(DB, timeout=15)
@@ -205,14 +210,39 @@ def overview():
 
 
 @app.get("/api/history")
-def history(metric: str, exchange: str = "binance", hours: int = 24):
+def history(metric: str, exchange: str = "binance", hours: int = 24, interval: str = "raw"):
     allowed = {"price", "spot_volume", "spot_delta", "oi_usd", "funding_latest", "funding_estimate",
                "account_long_short_ratio", "perp_delta", "perp_price", "mark_price"}
-    if metric not in allowed or exchange not in {"binance", "okx"} or hours not in {4, 24, 168}:
-        raise HTTPException(status_code=400, detail="Unsupported metric, exchange, or window")
+    if (metric not in allowed or exchange not in {"binance", "okx"}
+            or hours not in {1, 4, 24, 168} or interval not in INTERVALS):
+        raise HTTPException(status_code=400, detail="Unsupported metric, exchange, window, or interval")
     since = int(time.time() * 1000) - hours * 3600 * 1000
+    bucket = INTERVALS[interval]
     with connection() as db:
-        rows = db.execute("""SELECT event_ms,value,unit,instrument FROM samples
-            WHERE metric=? AND exchange=? AND event_ms>=? ORDER BY event_ms ASC LIMIT 3000""",
-            (metric, exchange, since)).fetchall()
-    return {"metric": metric, "exchange": exchange, "points": [dict(row) for row in rows]}
+        if bucket is None:
+            # Raw points: keep the most recent samples if the window overflows the cap.
+            rows = db.execute("""SELECT event_ms,value,unit,instrument FROM samples
+                WHERE metric=? AND exchange=? AND event_ms>=?
+                ORDER BY event_ms DESC LIMIT 3000""", (metric, exchange, since)).fetchall()
+            points = [dict(row) for row in reversed(rows)]
+            aggregation = "none"
+        elif metric in FLOW_METRICS:
+            rows = db.execute("""SELECT (event_ms/?)*? AS bucket_ms, SUM(value) AS value, unit, instrument
+                FROM samples WHERE metric=? AND exchange=? AND event_ms>=?
+                GROUP BY bucket_ms, unit, instrument ORDER BY bucket_ms ASC""",
+                (bucket, bucket, metric, exchange, since)).fetchall()
+            points = [{"event_ms": row["bucket_ms"], "value": row["value"],
+                       "unit": row["unit"], "instrument": row["instrument"]} for row in rows]
+            aggregation = "sum"
+        else:
+            rows = db.execute("""SELECT bucket_ms, value, unit, instrument FROM (
+                    SELECT (event_ms/?)*? AS bucket_ms, value, unit, instrument,
+                        ROW_NUMBER() OVER (PARTITION BY (event_ms/?)*? ORDER BY event_ms DESC) AS rn
+                    FROM samples WHERE metric=? AND exchange=? AND event_ms>=?
+                ) WHERE rn=1 ORDER BY bucket_ms ASC""",
+                (bucket, bucket, bucket, bucket, metric, exchange, since)).fetchall()
+            points = [{"event_ms": row["bucket_ms"], "value": row["value"],
+                       "unit": row["unit"], "instrument": row["instrument"]} for row in rows]
+            aggregation = "last"
+    return {"metric": metric, "exchange": exchange, "interval": interval,
+            "aggregation": aggregation, "points": points}

@@ -5,12 +5,18 @@ import * as echarts from 'echarts'
 type Metric = {exchange:string; instrument:string; metric:string; event_ms:number; value:number; unit:string}
 type Source = {source:string; last_attempt_ms:number; last_success_ms:number|null; error:string|null}
 type Point = {event_ms:number; value:number; unit:string}
+const intervalChoices = ['auto','15m','1h','4h'] as const
+type IntervalKey = typeof intervalChoices[number]
+const intervalLabels: Record<IntervalKey,string> = {auto:'自动','15m':'15 分钟','1h':'1 小时','4h':'4 小时'}
+const autoIntervalMap: Record<number, Exclude<IntervalKey,'auto'>> = {4:'15m',24:'1h',168:'4h'}
 const metrics = ref<Metric[]>([])
 const sources = ref<Source[]>([])
 const price = ref<Point[]>([])
 const delta = ref<Point[]>([])
 const interest = ref<Point[]>([])
+const recentDelta = ref<Point[]>([])
 const hours = ref<4|24|168>(24)
+const interval = ref<IntervalKey>('auto')
 const loading = ref(true)
 const error = ref('')
 const chartEl = ref<HTMLDivElement|null>(null)
@@ -21,10 +27,16 @@ const currentPrice = computed(()=>find('price')?.value)
 const currentOi = computed(()=>find('oi_usd')?.value)
 const currentFunding = computed(()=>find('funding_latest')?.value)
 const okxOi = computed(()=>find('oi_usd','okx')?.value)
-const formatUsd = (n?:number) => n===undefined ? '—' : n>=1e9 ? `$${(n/1e9).toFixed(2)}B` : n>=1e6 ? `$${(n/1e6).toFixed(1)}M` : `$${n.toLocaleString('en-US',{maximumFractionDigits:0})}`
+const usdAbs = (n:number) => n>=1e9 ? `$${(n/1e9).toFixed(2)}B` : n>=1e6 ? `$${(n/1e6).toFixed(1)}M` : `$${Math.round(n).toLocaleString('en-US')}`
+const formatUsd = (n?:number) => n===undefined ? '—' : (n<0?'-':'')+usdAbs(Math.abs(n))
+const formatSignedUsd = (n:number) => (n>=0?'+':'-')+usdAbs(Math.abs(n))
 const formatPrice = (n?:number) => n===undefined ? '—' : `$${n.toLocaleString('en-US',{maximumFractionDigits:0})}`
 const freshness = (ms?:number) => !ms ? '等待采集' : new Date(ms).toLocaleString('zh-CN',{hour12:false})
-const buyPressure = computed(()=>delta.value.slice(-12).reduce((a,p)=>a+p.value,0))
+const windowLabel = computed(()=> hours.value===168 ? '7 天' : `${hours.value} 小时`)
+const windowTag = computed(()=> hours.value===168 ? '7D' : `${hours.value}H`)
+const activeInterval = computed<Exclude<IntervalKey,'auto'>>(()=> interval.value==='auto' ? autoIntervalMap[hours.value] : interval.value)
+const granularityNote = computed(()=>`展示粒度 ${intervalLabels[activeInterval.value]}${interval.value==='auto'?'（自动匹配窗口）':''} · 价格与持仓取区间末值 · 现货主动成交差为区间合计 · 采集缺口保留不插值`)
+const buyPressure = computed(()=>recentDelta.value.reduce((a,p)=>a+p.value,0))
 const oiTrend = computed(()=>interest.value.length>1 ? interest.value.at(-1)!.value-interest.value[0].value : undefined)
 const priceTrend = computed(()=>price.value.length>1 ? (price.value.at(-1)!.value/price.value[0].value-1)*100 : undefined)
 const hasEvidence = computed(()=>price.value.length>=3 && delta.value.length>=3 && interest.value.length>=2)
@@ -38,19 +50,21 @@ const headline = computed(()=>{
 })
 const explanation = computed(()=> !hasEvidence.value
   ? '采集开始后，这里会解释价格、现货主动买卖与持仓的关系。数据不足时不生成涨跌判断。'
-  : `近 ${hours.value} 小时价格 ${priceTrend.value!>=0?'+':''}${priceTrend.value!.toFixed(2)}%，现货近一小时主动成交差 ${buyPressure.value>=0?'+':''}${formatUsd(buyPressure.value)}，窗口内币安合约持仓变化 ${oiTrend.value!>=0?'+':''}${formatUsd(oiTrend.value)}。这些是市场状态描述，不构成未来收益预测。`)
+  : `近 ${windowLabel.value}价格 ${priceTrend.value!>=0?'+':''}${priceTrend.value!.toFixed(2)}%，现货近一小时主动成交差 ${formatSignedUsd(buyPressure.value)}，窗口内币安合约持仓变化 ${oiTrend.value===undefined?'—':formatSignedUsd(oiTrend.value)}。这些是市场状态描述，不构成未来收益预测。`)
 
 async function fetchJson<T>(url:string):Promise<T> { const r=await fetch(url); if(!r.ok) throw new Error(`请求失败 ${r.status}`); return r.json() }
 async function refresh(){
   try {
-    const [overview,p,d,o] = await Promise.all([
+    const iv = activeInterval.value
+    const [overview,p,d,o,recent] = await Promise.all([
       fetchJson<{metrics:Metric[];sources:Source[]}>('/api/overview'),
-      fetchJson<{points:Point[]}>(`/api/history?metric=price&hours=${hours.value}`),
-      fetchJson<{points:Point[]}>(`/api/history?metric=spot_delta&hours=${hours.value}`),
-      fetchJson<{points:Point[]}>(`/api/history?metric=oi_usd&hours=${hours.value}`),
+      fetchJson<{points:Point[]}>(`/api/history?metric=price&hours=${hours.value}&interval=${iv}`),
+      fetchJson<{points:Point[]}>(`/api/history?metric=spot_delta&hours=${hours.value}&interval=${iv}`),
+      fetchJson<{points:Point[]}>(`/api/history?metric=oi_usd&hours=${hours.value}&interval=${iv}`),
+      fetchJson<{points:Point[]}>(`/api/history?metric=spot_delta&hours=1&interval=raw`),
     ])
     metrics.value=overview.metrics; sources.value=overview.sources
-    price.value=p.points; delta.value=d.points; interest.value=o.points
+    price.value=p.points; delta.value=d.points; interest.value=o.points; recentDelta.value=recent.points
     error.value=''; draw()
   } catch(e) { error.value=e instanceof Error?e.message:'数据加载失败' }
   finally { loading.value=false }
@@ -74,7 +88,7 @@ function draw(){
   },true)
 }
 const resize=()=>chart?.resize()
-watch(hours,refresh)
+watch([hours,interval],refresh)
 onMounted(()=>{refresh();timer=setInterval(refresh,60000);window.addEventListener('resize',resize)})
 onUnmounted(()=>{if(timer)clearInterval(timer);window.removeEventListener('resize',resize);chart?.dispose()})
 </script>
@@ -94,14 +108,14 @@ onUnmounted(()=>{if(timer)clearInterval(timer);window.removeEventListener('resiz
       <div class="content">
         <div class="page-heading"><div><div class="eyebrow">MARKET OVERVIEW <span class="eyebrow-line"></span> BTC / USDT</div><h1>看清行情背后的力量<span class="title-dot">.</span></h1><p>现货买卖、合约持仓与杠杆成本，同一时间轴观察。</p></div><div class="asset-tag"><span class="bitcoin">₿</span><div><b>Bitcoin</b><small>BTC / USDT</small></div></div></div>
         <div v-if="error" class="error-banner">数据连接异常：{{ error }}。下方显示最近一次已保存的数据。</div>
-        <section class="hero"><div class="hero-copy"><div class="section-kicker"><span class="pulse"></span> 当前市场状态 · {{ hours }}H WINDOW</div><h2>{{ headline }}</h2><p>{{ explanation }}</p><div class="hero-foot">基于已保存的公开数据 <span>·</span> {{ hasEvidence?'描述性分析':'数据积累中' }}</div></div><div class="hero-decoration"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="ring ring-three"></div><div class="ring-center">₿</div></div></section>
+        <section class="hero"><div class="hero-copy"><div class="section-kicker"><span class="pulse"></span> 当前市场状态 · {{ windowTag }} WINDOW</div><h2>{{ headline }}</h2><p>{{ explanation }}</p><div class="hero-foot">基于已保存的公开数据 <span>·</span> {{ hasEvidence?'描述性分析':'数据积累中' }}</div></div><div class="hero-decoration"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="ring ring-three"></div><div class="ring-center">₿</div></div></section>
         <section class="metrics">
           <div class="metric-card"><div class="metric-top">BTC 现货价格 <span>BINANCE</span></div><strong>{{ formatPrice(currentPrice) }}</strong><div class="metric-foot">{{ freshness(find('price')?.event_ms) }} <span class="tiny-dot"></span> USDT</div></div>
-          <div class="metric-card"><div class="metric-top">现货主动成交差 <span>近 1 小时</span></div><strong :class="buyPressure<0?'negative':'positive'">{{ delta.length ? (buyPressure>=0?'+':'')+formatUsd(buyPressure) : '—' }}</strong><div class="metric-foot">主动买入 − 主动卖出 <span class="tiny-dot"></span> 币安现货</div></div>
+          <div class="metric-card"><div class="metric-top">现货主动成交差 <span>近 1 小时</span></div><strong :class="buyPressure<0?'negative':'positive'">{{ recentDelta.length ? formatSignedUsd(buyPressure) : '—' }}</strong><div class="metric-foot">主动买入 − 主动卖出 <span class="tiny-dot"></span> 币安现货</div></div>
           <div class="metric-card"><div class="metric-top">合约持仓量 <span>BINANCE</span></div><strong>{{ formatUsd(currentOi) }}</strong><div class="metric-foot">{{ freshness(find('oi_usd')?.event_ms) }} <span class="tiny-dot"></span> USD 估算</div></div>
           <div class="metric-card"><div class="metric-top">最新资金费率 <span>BINANCE</span></div><strong>{{ currentFunding===undefined?'—':(currentFunding*100).toFixed(4)+'%' }}</strong><div class="metric-foot">premiumIndex.lastFundingRate <span class="tiny-dot"></span> 交易所接口</div></div>
         </section>
-        <section class="chart-panel"><div class="panel-heading"><div><div class="eyebrow muted">MARKET STRUCTURE</div><h3>价格与参与度</h3><p>观察价格、合约持仓及现货主动成交是否同步。</p></div><div class="segmented"><button v-for="h in [4,24,168] as const" :key="h" :class="{selected:hours===h}" @click="hours=h">{{ h===168?'7 天':h+' 小时' }}</button></div></div><div v-if="loading" class="chart-placeholder">正在加载公开市场数据…</div><div v-else-if="!price.length" class="chart-placeholder">暂无价格数据 · 请检查采集状态</div><div ref="chartEl" class="chart" :class="{hidden:loading||!price.length}"></div></section>
+        <section class="chart-panel"><div class="panel-heading"><div><div class="eyebrow muted">MARKET STRUCTURE</div><h3>价格与参与度</h3><p>观察价格、合约持仓及现货主动成交是否同步。</p></div><div class="panel-controls"><div class="control-row"><span class="control-label">窗口</span><div class="segmented"><button v-for="h in [4,24,168] as const" :key="h" :class="{selected:hours===h}" @click="hours=h">{{ h===168?'7 天':h+' 小时' }}</button></div></div><div class="control-row"><span class="control-label">展示粒度</span><div class="segmented"><button v-for="iv in intervalChoices" :key="iv" :class="{selected:interval===iv}" @click="interval=iv">{{ intervalLabels[iv] }}</button></div></div></div></div><p class="granularity-note">{{ granularityNote }}</p><div v-if="loading" class="chart-placeholder">正在加载公开市场数据…</div><div v-else-if="!price.length" class="chart-placeholder">暂无价格数据 · 请检查采集状态</div><div ref="chartEl" class="chart" :class="{hidden:loading||!price.length}"></div></section>
         <section class="lower-grid"><div class="mini-panel"><div class="eyebrow muted">CROSS EXCHANGE</div><h3>交易所对照</h3><div class="exchange-row"><span><i class="exchange-mark binance-mark">◆</i> Binance · BTCUSDT 永续</span><b>{{ formatUsd(currentOi) }}</b></div><div class="exchange-row"><span><i class="exchange-mark okx-mark">⬡</i> OKX · BTC-USDT-SWAP</span><b>{{ formatUsd(okxOi) }}</b></div><p class="panel-note">按交易所分别显示，不将不同口径的持仓量直接相加。</p></div><div class="mini-panel"><div class="eyebrow muted">DATA HEALTH</div><h3>数据采集状态</h3><div v-if="!sources.length" class="health-row">等待首次采集</div><div v-for="source in sources" :key="source.source" class="health-row"><span><i :class="source.error?'status-error':'status-good'"></i>{{ source.source }}</span><small>{{ source.error?source.error:freshness(source.last_success_ms||undefined) }}</small></div><p class="panel-note">数据中断期间保留缺口，不使用插值制造信号。</p></div></section>
         <footer>ATLAS / BTC <span>·</span> 公开数据研究工具 <span>·</span> 市场状态不等于未来价格预测</footer>
       </div>
