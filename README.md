@@ -56,3 +56,37 @@ frontend/src/style.css     深色视觉体系与响应式布局
 3. 实现历史时刻回放与按时间滚动的 4 小时、24 小时信号验证；再考虑估算清算地图。
 
 MIT License。交易所数据的使用与再分发遵守各数据源条款。
+
+## 导入 BTC 分析报告
+
+首页「分析报告」支持选择 JSON 文件或粘贴文本。单份最多 1 MiB，校验并预览后点击「确认保存」。历史按报告时间排序，页面使用北京时间。数据保存在同一个 RADAR_DB 文件的新表 analysis_reports 中。原行情页仍可通过「市场总览」访问。仅查看和保存报告时可在启动后端前设置 `export RADAR_POLL=0`。
+
+最小示例（演示数据）：
+
+```json
+{
+  "schema_version": "1.0",
+  "report_id": "btc-example-001",
+  "asset": "BTC",
+  "kind": "historical_review",
+  "as_of": "2026-12-15T22:16:00+08:00",
+  "observations": {
+    "spot": {"price_usd": 45405.4, "depth_1pct_usd": {"bid": null, "ask": null}},
+    "derivatives": {
+      "oi_usd": null, "oi_change_1h_pct": null, "funding_rate_pct": null,
+      "net_taker_15m_usd": {"spot": null, "futures": null},
+      "reported_liquidations_1h_usd": {"long": null, "short": null}
+    }
+  },
+  "analysis": {"bias": "neutral", "confidence": "low", "summary": "演示用历史快照"}
+}
+```
+
+可追加来源、观测时间和其他数据，整份 JSON 按内容保存。可选 observations.heatmap 采用 unit 为 displayed_intensity_M、window 为 24h 的结构，snapshots 每项包含 at 时间及 upper、lower 数组，元素为 [价格, 模型强度M]。模型强度不可当作真实爆仓金额。报告 ID 唯一，修订版请使用新编号。
+
+本地 API 使用 application/json，请勿将无鉴权的本地服务直接开放到公网。
+- POST /api/reports/validate 只校验
+- POST /api/reports 保存，重复编号返回 409
+- GET /api/reports 返回历史摘要，GET /api/reports/{report_id} 读取原报告
+
+在 backend 目录执行 `python -m unittest test_reports` 验证。

@@ -14,6 +14,8 @@ import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import reports
+
 DB = Path(os.getenv("RADAR_DB", str(Path(__file__).parents[2] / "radar.db")))
 BINANCE = "https://api.binance.com"
 FUTURES = "https://fapi.binance.com"
@@ -30,6 +32,7 @@ def connection():
 def init_db():
     DB.parent.mkdir(parents=True, exist_ok=True)
     with connection() as db:
+        db.executescript(reports.DDL)
         db.executescript("""
             CREATE TABLE IF NOT EXISTS samples (
                 exchange TEXT NOT NULL, instrument TEXT NOT NULL, metric TEXT NOT NULL,
@@ -171,6 +174,9 @@ async def polling_loop():
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    if os.getenv("RADAR_POLL", "1") == "0":
+        yield
+        return
     task = asyncio.create_task(polling_loop())
     yield
     task.cancel()
@@ -182,7 +188,10 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="BTC Market Radar", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-                   allow_methods=["GET"], allow_headers=["*"])
+                   allow_methods=["GET", "POST"], allow_headers=["*"])
+
+
+app.include_router(reports.routes(connection))
 
 
 @app.get("/api/health")

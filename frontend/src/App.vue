@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Reports from './Reports.vue'
+const reportsOpen = ref(true)
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import * as echarts from 'echarts'
 
@@ -75,6 +77,7 @@ function draw(){
 }
 const resize=()=>chart?.resize()
 watch(hours,refresh)
+watch(reportsOpen, open => {if(!open) resize()}, {flush:'post'})
 onMounted(()=>{refresh();timer=setInterval(refresh,60000);window.addEventListener('resize',resize)})
 onUnmounted(()=>{if(timer)clearInterval(timer);window.removeEventListener('resize',resize);chart?.dispose()})
 </script>
@@ -84,12 +87,15 @@ onUnmounted(()=>{if(timer)clearInterval(timer);window.removeEventListener('resiz
     <aside class="sidebar">
       <div class="brand"><div class="brand-icon">◈</div><div><strong>ATLAS<span> / BTC</span></strong><small>MARKET INTELLIGENCE</small></div></div>
       <div class="side-label">WORKSPACE</div>
-      <div class="nav-item active"><span class="nav-glyph">▦</span> 市场总览 <span class="nav-arrow">↗</span></div>
+      <button class="nav-item" :class="{active:reportsOpen}" @click="reportsOpen=true">▤　分析报告</button>
+      <button class="nav-item" :class="{active:!reportsOpen}" @click="reportsOpen=false">▦　市场总览</button>
       <div class="nav-item disabled"><span class="nav-glyph">⌁</span> 历史回放 <span class="soon">规划中</span></div>
       <div class="nav-item disabled"><span class="nav-glyph">◌</span> 清算事件 <span class="soon">规划中</span></div>
       <div class="side-bottom"><span class="online-dot"></span> 公开市场数据<br><small>仅供研究 · 不提供交易指令</small></div>
     </aside>
-    <main class="main">
+    <Reports v-if="reportsOpen" @market="reportsOpen=false"/>
+    <main v-show="!reportsOpen" class="main">
+      <button class="mobile-report" @click="reportsOpen=true">← 分析报告</button>
       <header class="topbar"><div class="breadcrumbs">研究工作台 <span>/</span> <b>BTC 市场总览</b></div><div class="top-right"><span class="live-dot"></span> 自动刷新 · 60 秒 <button class="refresh" @click="refresh">↻ 刷新</button></div></header>
       <div class="content">
         <div class="page-heading"><div><div class="eyebrow">MARKET OVERVIEW <span class="eyebrow-line"></span> BTC / USDT</div><h1>看清行情背后的力量<span class="title-dot">.</span></h1><p>现货买卖、合约持仓与杠杆成本，同一时间轴观察。</p></div><div class="asset-tag"><span class="bitcoin">₿</span><div><b>Bitcoin</b><small>BTC / USDT</small></div></div></div>
@@ -108,3 +114,10 @@ onUnmounted(()=>{if(timer)clearInterval(timer);window.removeEventListener('resiz
     </main>
   </div>
 </template>
+
+<style scoped>
+button.nav-item,.mobile-report{border:0;width:100%;text-align:left}
+button.nav-item:not(.active),.mobile-report{background:transparent;color:#99acbe}
+.mobile-report{display:none;padding:16px}
+@media(max-width:760px){.mobile-report{display:block}}
+</style>
