@@ -72,7 +72,7 @@ onMounted(()=>run(async()=>{
   <p v-if="error" role="alert" class="err">{{error}}</p>
   <p v-if="notice" role="status">{{notice}}</p>
   <section v-if="importing">
-    <h2>导入分析 JSON</h2>
+    <h2>导入分析 JSON · 支持 1.0 至 2.2</h2>
     <input type="file" aria-label="选择 JSON 文件" :disabled="busy" accept=".json,application/json" @change="upload">
     <textarea v-model="draft" :disabled="busy" aria-label="报告 JSON" placeholder="也可以直接粘贴 JSON，最大 1 MiB" @input="preview=undefined;error=''"/>
     <button v-if="!preview" :disabled="busy||!draft.trim()" @click="run(async()=>{preview=await api('/validate',draft)})">校验并预览</button>

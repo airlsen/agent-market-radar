@@ -9,38 +9,50 @@ import FundingBasis from './FundingBasis.vue'
 import LongShort from './LongShort.vue'
 import OrderBook from './OrderBook.vue'
 import Liquidation from './Liquidation.vue'
+import Absorption from './Absorption.vue'
+import ActualLiquidations from './ActualLiquidations.vue'
 import Whales from './Whales.vue'
 import IndicatorNote from '../../IndicatorNote.vue'
 const props=defineProps<{r:Report;preview:boolean}>()
 const components={market_price:MarketPrice,capital_flow:CapitalFlow,open_interest:OpenInterest,
- funding_basis:FundingBasis,long_short:LongShort,orderbook:OrderBook,liquidation:Liquidation,whales:Whales}
+ funding_basis:FundingBasis,long_short:LongShort,orderbook:OrderBook,liquidation:Liquidation,whales:Whales,price_absorption:Absorption,actual_liquidations:ActualLiquidations}
 const items=computed(()=>props.r.schema_version==='1.0'?{}:props.r.indicators||{})
 const extra=['spot_cvd','futures_cvd','spot_trades','oi_btc','funding_percentile','wallet_positions','futures_walls']
 const groups=computed(()=>{
  const r=props.r
  const d=r.observations.derivatives||{}
  const s=r.observations.spot
- const legacy:Record<Group,unknown>={
-  market_price:true,capital_flow:Object.keys(d).some(k=>k.startsWith('net_taker_')&&d[k]),
-  open_interest:d.oi_usd!=null||d.oi_changes||d.oi_change_1h_pct!=null,
-  funding_basis:d.funding_rate_pct!=null||Object.values<Data>(d.exchanges||{}).some(v=>v?.perp_basis_pct!=null),
-  long_short:Object.keys(d.exchanges||{}).length,orderbook:s.depth_1pct_usd||s.walls_usd?.length||d.walls_usd?.length||s.imbalance_pct!=null,
-  liquidation:r.observations.heatmap?.snapshots?.length||Object.keys(d).some(k=>k.startsWith('reported_liquidations_')&&d[k]),
+ const modern=r.schema_version==='2.2'
+ const has=(...keys:string[])=>modern && keys.some(k=>r.observations[k]?.length)
+ const actual=Object.keys(d).some(k=>k.startsWith('reported_liquidations_')&&d[k])
+ const visible:Record<Group,unknown>={
+  market_price:true,capital_flow:has("cvd_series","cvd_divergence")||Object.keys(d).some(k=>k.startsWith('net_taker_')&&d[k]),
+  open_interest:has('oi_by_exchange','oi_price_alignment')||d.oi_usd!=null||d.oi_changes||d.oi_change_1h_pct!=null,
+  funding_basis:has('funding_history_stats','basis_structure')||d.funding_rate_pct!=null||Object.values<Data>(d.exchanges||{}).some(v=>v?.perp_basis_pct!=null),
+  long_short:Object.values<Data>(d.exchanges||{}).some(e=>['accounts','top_accounts','top_positions','taker_ratio_24h'].some(k=>e?.[k]!=null)),orderbook:has('wall_changes','depth_levels')||s.depth_1pct_usd||s.walls_usd?.length||d.walls_usd?.length||s.imbalance_pct!=null,
+  liquidation:r.observations.heatmap?.snapshots?.length||(!modern&&actual),
+  actual_liquidations:modern&&(actual||has('liquidation_series')),
+  price_absorption:has('price_absorption'),
   whales:r.observations.wallet_activity?.events?.length
  }
  return (Object.keys(definitions) as Group[]).map(id=>{
   const [title,...keys]=definitions[id]
+  if(!modern&&id==='liquidation'){
+   keys.push(...definitions.actual_liquidations.slice(1))
+  }
   const notes=keys.filter(k=>items.value[k]&&items.value[k].status!=='missing')
-  const insights=r.schema_version==='2.1'?r.group_analysis?.[id]:undefined
-  const rows=notes.filter(k=>extra.includes(k)&&!(k==='futures_walls'&&d.walls_usd?.length))
+  const insights=modern||r.schema_version==='2.1'?r.group_analysis?.[id]:undefined
+  const rows=notes.filter(k=>extra.includes(k)&&
+   !(has('cvd_series')&&['spot_cvd','futures_cvd'].includes(k))&&
+   !(has('funding_history_stats')&&k==='funding_percentile')&&!(k==='futures_walls'&&d.walls_usd?.length))
    .flatMap(k=>referenced(r,k).map(row=>({...row,title:items.value[k].title})))
-  return {id,title,notes,insights,rows}
- }).filter(g=>legacy[g.id]||g.notes.length)
+  return {id,title:!modern&&id==='liquidation'?'清算与爆仓':title,notes,insights,rows}
+ }).filter(g=>visible[g.id]||(!['actual_liquidations','price_absorption'].includes(g.id)&&g.notes.length))
 })
 </script>
 <template>
 <MarketSummary :r="r" :preview="preview" :items="Object.values(items)"/>
-<div class="groups">
+<div class="groups" :class="{modern:r.schema_version==='2.2'}">
 <section v-for="g in groups" :key="g.id" class="indicator" :data-group="g.id">
  <h3>{{g.title}} <small v-if="g.insights && g.insights.signal!=='unknown'" :class="g.insights.signal">{{labels[g.insights.signal]}} · 置信度 {{labels[g.insights.confidence]}}</small></h3>
  <div class="figures">
@@ -90,10 +102,16 @@ const groups=computed(()=>{
 .archive .switch button{background:#203248;color:#bfcfde;border:0;padding:6px 14px;border-radius:6px}
 .archive .switch button[aria-pressed=true]{background:#20483d;color:#acf0cb}
 @container(min-width:681px){
- .archive [data-group=open_interest],.archive [data-group=orderbook]{order:1}
- .archive [data-group=funding_basis],.archive [data-group=long_short]{order:2}
- .archive [data-group=liquidation],.archive [data-group=whales]{order:3;grid-column:1/-1}
- .archive [data-group=liquidation] .figures{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start}
+ .archive .groups:not(.modern) [data-group=liquidation],.archive [data-group=whales]{grid-column:1/-1}
+ .archive .groups:not(.modern) [data-group=liquidation] .figures{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start}
 }
 @container(max-width:680px){.archive .groups{grid-template-columns:1fr}.archive .indicator{padding:16px}}
+.archive .figures{min-width:0}
+.archive .switch{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.archive .figures select{background:#203248;color:#cde2ed;border:0;border-radius:6px;padding:6px;max-width:100%}
+.archive .indicator{overflow-wrap:anywhere}
+.archive .figures tbody tr:nth-child(odd){background:#ffffff04}
+.archive .figures td{font-variant-numeric:tabular-nums}
+.archive .figures .wrap{white-space:normal;min-width:90px;text-align:left}
+.archive .figures summary{margin-bottom:8px}
 </style>

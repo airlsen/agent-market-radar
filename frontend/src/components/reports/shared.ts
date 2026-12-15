@@ -15,12 +15,14 @@ export const list=(v:unknown):Data[]=>Array.isArray(v)?v.filter(i=>i&&typeof i==
 export const oiChange=(d:Data,w:string)=>d.oi_changes?.[w]?.[1]??(w==='1h'?d.oi_change_1h_pct:null)
 export const definitions = {
  market_price:['市场价格','spot_price','price_change','support','resistance'],
- capital_flow:['资金流向','flow_spot','flow_futures','spot_trades','spot_cvd','futures_cvd'],
- open_interest:['合约持仓','oi','oi_change','oi_btc'],
+ capital_flow:['主动成交与 CVD','flow_spot','flow_futures','spot_trades','spot_cvd','futures_cvd'],
+ open_interest:['持仓量与价格联动','oi','oi_change','oi_btc'],
+ orderbook:['订单簿与大额挂单','depth_bid','depth_ask','imbalance','spot_walls','futures_walls'],
+ price_absorption:['关键价位成交与吸收','price_absorption'],
+ liquidation:['清算热力图','heatmap'],
+ actual_liquidations:['实际爆仓与去杠杆','liquidations_long','liquidations_short'],
  funding_basis:['资金费率与基差','funding','basis','funding_percentile'],
  long_short:['多空力量','accounts','top_accounts','top_positions','taker_ratio_24h'],
- orderbook:['订单簿与大额挂单','depth_bid','depth_ask','imbalance','spot_walls','futures_walls'],
- liquidation:['清算与爆仓','heatmap','liquidations_long','liquidations_short'],
  whales:['巨鲸追踪','wallet_events','wallet_positions']
 }
 export type Group = keyof typeof definitions

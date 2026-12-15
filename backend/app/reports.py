@@ -82,7 +82,10 @@ GROUPS = ('market_price','capital_flow','open_interest','funding_basis',
 def validate_groups(doc):
     groups = doc.get('group_analysis')
     require(isinstance(groups, dict), 'group_analysis')
-    for name in GROUPS:
+    names = GROUPS
+    if doc['schema_version'] == '2.2':
+        names += ('actual_liquidations', 'price_absorption')
+    for name in names:
         item = groups.get(name)
         path = 'group_analysis.' + name
         require(isinstance(item, dict), path)
@@ -101,7 +104,7 @@ def validate_groups(doc):
 def parse(raw):
     doc = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=unique_pairs)
     require(isinstance(doc, dict), '根节点应为对象')
-    require(doc.get('schema_version') in ('1.0','2.0','2.1'), '仅支持 JSON 1.0、2.0、2.1')
+    require(doc.get('schema_version') in ('1.0','2.0','2.1','2.2'), '仅支持 JSON 1.0、2.0、2.1、2.2')
     require(doc.get('asset') == 'BTC', 'asset 应为 BTC')
     key = doc.get('report_id')
     require(isinstance(key, str) and 0 < len(key) <= 128 and key.strip() == key and '/' not in key and key not in ('.','..'), 'report_id')
@@ -112,10 +115,13 @@ def parse(raw):
         require(isinstance(analysis.get(name), str) and analysis[name].strip(), 'analysis.' + name)
     obs = doc.get('observations')
     require(isinstance(obs, dict) and isinstance(obs.get('spot'), dict), 'observations.spot')
-    if doc['schema_version'] in ('2.0','2.1'):
+    if doc['schema_version'] in ('2.0','2.1','2.2'):
         validate_indicators(doc)
-    if doc['schema_version'] == '2.1':
+    if doc['schema_version'] in ('2.1','2.2'):
         validate_groups(doc)
+    if doc['schema_version'] == '2.2':
+        from .report22 import validate_extensions
+        validate_extensions(doc, timestamp, require)
     price = obs['spot'].get('price_usd')
     require(type(price) in (int, float) and 0 < price < 1e15, 'observations.spot.price_usd')
     for group, fields in {

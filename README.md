@@ -131,3 +131,35 @@ data_refs 的路径从 observations 开始，用点分隔，数组下标从 0 �
 前四项必填，方向和置信度沿用 2.0 枚举。change 和 key_levels 可省略，价位为正数美元。缺少整组数据时使用 unknown，并说明缺失原因。价格卡优先显示 market_price 的价位，再取 orderbook 或原指标。合约挂单使用 observations.derivatives.walls_usd，格式与现货相同。现货和合约净主动成交分别读取 derivatives.net_taker_周期_usd 的 spot 和 futures。清算强度与真实爆仓金额分区显示。
 
 1.0、2.0 仍可导入，无需迁移数据库。分组页面仅显示有数据的模块，2.0 起可展开单项分析。顶部覆盖数按报告实际提交的 indicators 统计，部分采集计入覆盖并另行标明。旧报告没有分组研判时不会自动生成结论。
+
+## JSON 2.2 日内报告
+
+手动导入流程与 1 MiB 限制不变。1.0、2.0、2.1 仍可读取，无需数据库迁移。新报告设置 `schema_version` 为 `"2.2"`，使用唯一 report_id。保留 2.1 的八组研判，liquidation 只写模型热力图，增加同格式的 actual_liquidations（已报告清算）和 price_absorption（分价成交吸收）。无观测时写 unknown 并说明原因。没有数据的卡片自动隐藏。覆盖率按 indicators 统计，新增指标也应提供相应 data_refs 或标 missing。
+
+可选的 analysis.market_regime 使用文本字段 state、trend、demand、leverage、support、liquidation、reversal。forecasts 按需提供 15m、1h、4h、24h、3-7d，每项包含 horizon、base、bull、bear。研判由报告提供，平台不生成交易信号。
+
+### observations 扩展
+
+下表各键均为可选数组。每行另含 venue（平台或明确的汇总范围）和 at（含时区的 ISO 时间，不能晚于 as_of）。金额用 USD，百分比用百分数，时间窗 window 可选 5m、15m、30m、1h、4h、24h，market 取 spot 或 futures。问号表示可省略，缺失时省略字段，不用 0 占位。保留原始来源、交易对和统计范围的说明。不同平台与汇总值分别展示。
+
+| 键 | 行字段 |
+| --- | --- |
+| oi_by_exchange | oi_usd, oi_btc |
+| oi_price_alignment | window, price_pct, oi_pct（美元）, change_usd, change_btc?, btc_pct?, reading? |
+| cvd_series | interval_min, price, spot_buy, spot_sell, futures_buy, futures_sell |
+| cvd_divergence | window, reading |
+| liquidation_series | interval_min, price, long, short, oi_usd |
+| funding_history_stats | interval_hours, settled_pct, settled_at, predicted_pct?, next_at?, p7?, p30?, streak_hours?（正负号代表费率方向） |
+| basis_structure | perp_pct, quarterly_annual_pct?, expiry?（有季度年化时必填） |
+| depth_levels | market, distance_pct, bid, ask |
+| wall_changes | market, side（bid 或 ask）, price, previous_usd, current_usd, age_min? |
+| price_absorption | market, window, price, buy_usd, sell_usd, reaction, reading |
+
+每个平台的序列必须按已完成周期的结束时间升序排列，间隔为固定正整数分钟，缺口、重复和重叠会被拒绝。CVD 从所选窗口第一根开始累计各期主动买减主动卖，切换窗口会重置起点。缺少连续观测时仅使用 derivatives.net_taker_周期_usd。实际爆仓沿用 derivatives.reported_liquidations_周期_usd 的 long、short。热力图在同一份报告的 heatmap.snapshots 内按同价位比较，百分比距离以报告现货价为准。精简榜单只代表上榜样本，退出榜单无法证明发生清算。
+
+在 backend 目录执行以下命令可生成纯模拟测试样例并运行校验。请在测试库使用样例。
+
+```bash
+python -c 'import json, test_report22; print(json.dumps(test_report22.fixture(), ensure_ascii=False, indent=2))' > demo22.json
+python -m unittest test_reports test_report22
+```
