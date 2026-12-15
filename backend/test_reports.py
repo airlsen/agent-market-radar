@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,3 +32,18 @@ class ReportsTest(unittest.TestCase):
             with TestClient(market.app) as c:
                 self.assertEqual(c.get(url+'/test-1').json(), DOC)
                 self.assertEqual([r['report_id'] for r in c.get(url).json()], ['test-1','old'])
+
+
+class IndicatorTest(unittest.TestCase):
+    def test_v2(self):
+        card = dict(title='参考价', data_refs={'USD':'spot.price_usd'}, status='available',
+                    signal='neutral', confidence='low', analysis='价格快照', risk='非实时')
+        def parse(c):
+            return market.reports.parse(json.dumps({
+                **DOC, 'schema_version':'2.0', 'indicators':{'spot_price':c}
+            }).encode())[0]
+        self.assertEqual(parse(card)['indicators']['spot_price'],card)
+        for invalid in [dict(signal='bad'), dict(confidence=123), dict(status='missing'),
+                        dict(data_refs={'USD':'spot.price_usd','错误':'spot.foo'}),dict(analysis='')]:
+            with self.assertRaises(ValueError):
+                parse({**card,**invalid})

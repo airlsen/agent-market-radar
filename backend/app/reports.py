@@ -41,10 +41,44 @@ def unique_pairs(pairs):
     return result
 
 
+def validate_indicators(doc):
+    items = doc.get('indicators')
+    require(isinstance(items, dict) and 'spot_price' in items, 'indicators.spot_price')
+    for key, card in items.items():
+        prefix = f'indicators.{key}'
+        require(key.isascii() and key.isidentifier() and not key.startswith('_')
+                and isinstance(card, dict), prefix)
+        for field in ('title', 'analysis', 'risk'):
+            require(isinstance(card.get(field), str) and card[field].strip(), prefix+'.'+field)
+        require(card.get('change') is None or isinstance(card['change'], str), prefix+'.change')
+        require(card.get('signal') in ('bullish','bearish','neutral','mixed','unknown'), prefix+'.signal')
+        require(card.get('confidence') in ('high','medium','low','unknown'), prefix+'.confidence')
+        status = card.get('status')
+        require(status in ('available','partial','missing'), prefix+'.status')
+        refs = card.get('data_refs')
+        require(isinstance(refs, dict), prefix+'.data_refs')
+        if status == 'missing':
+            require(not refs and card['signal']=='unknown' and card['confidence']=='unknown', prefix+'.status')
+            continue
+        require(bool(refs), prefix+'.data_refs')
+        for label, path in refs.items():
+            require(label.strip() and isinstance(path,str), prefix+'.data_refs')
+            value = doc['observations']
+            for part in path.split('.'):
+                if isinstance(value, list) and part.isascii() and part.isdigit() and len(part)<8 and int(part)<len(value):
+                    value = value[int(part)]
+                elif isinstance(value,dict) and part in value:
+                    value = value[part]
+                else:
+                    raise ValueError(prefix+'.data_refs · '+path)
+            require(value is not None, prefix+'.data_refs · '+path)
+    require('spot.price_usd' in items['spot_price']['data_refs'].values(), 'indicators.spot_price.data_refs')
+
+
 def parse(raw):
     doc = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=unique_pairs)
     require(isinstance(doc, dict), '根节点应为对象')
-    require(doc.get('schema_version') == '1.0', 'schema_version 应为 1.0')
+    require(doc.get('schema_version') in ('1.0','2.0'), 'schema_version 应为 1.0 或 2.0')
     require(doc.get('asset') == 'BTC', 'asset 应为 BTC')
     key = doc.get('report_id')
     require(isinstance(key, str) and 0 < len(key) <= 128 and key.strip() == key and '/' not in key and key not in ('.','..'), 'report_id')
@@ -55,6 +89,8 @@ def parse(raw):
         require(isinstance(analysis.get(name), str) and analysis[name].strip(), 'analysis.' + name)
     obs = doc.get('observations')
     require(isinstance(obs, dict) and isinstance(obs.get('spot'), dict), 'observations.spot')
+    if doc['schema_version'] == '2.0':
+        validate_indicators(doc)
     price = obs['spot'].get('price_usd')
     require(type(price) in (int, float) and 0 < price < 1e15, 'observations.spot.price_usd')
     for group, fields in {
@@ -140,7 +176,8 @@ def routes(connection):
     @api.get('')
     def history():
         with closing(connection()) as db:
-            return [dict(r) for r in db.execute("""SELECT report_id,as_of,saved_at,price_usd,bias
+            return [dict(r) for r in db.execute("""SELECT report_id,as_of,saved_at,price_usd,bias,
+                json_extract(document, '$.schema_version') AS schema_version
                 FROM analysis_reports ORDER BY as_of DESC,saved_at DESC""")]
 
     @api.get('/{report_id}')

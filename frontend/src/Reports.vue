@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import IndicatorNote from './IndicatorNote.vue'
 defineEmits(['market'])
-type Entry = { report_id:string; as_of:string; bias:string; price_usd:number }
-type Report = {report_id:string; as_of:string; kind:string; observations:Record<string,any>; analysis:Record<string,any>}
+type Entry = {schema_version:string; report_id:string; as_of:string; bias:string; price_usd:number }
+type Report = {schema_version:string; indicators?:Record<string,any>; report_id:string; as_of:string; kind:string; observations:Record<string,any>; analysis:Record<string,any>}
 const history = ref<Entry[]>([])
 const current = ref<Report>()
 const preview = ref<Report>()
@@ -19,12 +20,13 @@ const fmt = (n:unknown)=>typeof n==='number'?n.toLocaleString('en-US',{maximumFr
 const time = (s:string)=>new Date(s).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
 const labels:Record<string,string>={bullish:'偏多',bearish:'偏空',neutral:'中性',sideways:'震荡',low:'低',medium:'中',high:'高'}
 type Row = {label:string; value:unknown}
-type Card = {title:string; unit:string; rows:Row[]; signed?:boolean; note?:string}
+type Card = {id:string; title:string; unit:string; rows:Row[]; signed?:boolean; note?:string}
 const list = (v:unknown):Record<string,any>[] =>
   Array.isArray(v) ? v.filter(item=>item && typeof item==='object') : []
 const walls = computed(()=>list(spot.value?.walls_usd))
 const wallet = computed(()=>report.value?.observations.wallet_activity)
 const events = computed(()=>list(wallet.value?.events))
+const notes = computed(()=>report.value?.schema_version==='2.0'?report.value.indicators??{}:{})
 const cards = computed<Card[]>(()=>{
   const s=spot.value, d=perp.value
   const series=(windows:string[], get:(w:string)=>unknown):Row[] =>
@@ -32,24 +34,32 @@ const cards = computed<Card[]>(()=>{
   const windows=['5m','15m','30m','1h','4h','24h']
   const exchanges = Object.entries<Record<string,any>>(d?.exchanges??{})
   const result:Card[]=[
-    {title:'现货参考价',unit:'USD',rows:[{label:'快照',value:s?.price_usd}]},
-    {title:'价格涨跌幅',unit:'%',signed:true,rows:series(windows,w=>d?.price_change_pct?.[w])},
-    {title:'合约持仓量 OI',unit:'USD',rows:[{label:'总额',value:d?.oi_usd}]},
-    {title:'持仓变化',unit:'%',signed:true,rows:series(windows,w=>d?.oi_changes?.[w]?.[1]??(w==='1h'?d?.oi_change_1h_pct:null))},
-    {title:'资金费率',unit:'%',signed:true,rows:[{label:d?.funding_interval_hours?d.funding_interval_hours+'h':'单期',value:d?.funding_rate_pct}]},
-    {title:'永续合约基差',unit:'%',signed:true,rows:exchanges.map(([label,v])=>({label,value:v?.perp_basis_pct})).filter(r=>typeof r.value==='number')},
-    ...['spot','futures'].map((k,i)=>({title:i?'合约净主动成交':'现货净主动成交',unit:'USD',signed:true,
+    {id:'spot_price',title:'现货参考价',unit:'USD',rows:[{label:'快照',value:s?.price_usd}]},
+    {id:'price_change',title:'价格涨跌幅',unit:'%',signed:true,rows:series(windows,w=>d?.price_change_pct?.[w])},
+    {id:'oi',title:'合约持仓量 OI',unit:'USD',rows:[{label:'总额',value:d?.oi_usd}]},
+    {id:'oi_change',title:'持仓变化',unit:'%',signed:true,rows:series(windows,w=>d?.oi_changes?.[w]?.[1]??(w==='1h'?d?.oi_change_1h_pct:null))},
+    {id:'funding',title:'资金费率',unit:'%',signed:true,rows:[{label:d?.funding_interval_hours?d.funding_interval_hours+'h':'单期',value:d?.funding_rate_pct}]},
+    {id:'basis',title:'永续合约基差',unit:'%',signed:true,rows:exchanges.map(([label,v])=>({label,value:v?.perp_basis_pct})).filter(r=>typeof r.value==='number')},
+    ...['spot','futures'].map((k,i)=>({id:'flow_'+k,title:i?'合约净主动成交':'现货净主动成交',unit:'USD',signed:true,
       rows:series(windows,w=>d?.['net_taker_'+w+'_usd']?.[k])})),
-    ...['bid','ask'].map((k,i)=>({title:i?'现货卖盘深度':'现货买盘深度',unit:'USD',
+    ...['bid','ask'].map((k,i)=>({id:'depth_'+k,title:i?'现货卖盘深度':'现货买盘深度',unit:'USD',
       rows:[{label:i?'上方 1%':'下方 1%',value:s?.depth_1pct_usd?.[k]}]})),
-    {title:'盘口失衡',unit:'%',signed:true,rows:[{label:'当前',value:s?.imbalance_pct},{label:'5 分钟前',value:s?.imbalance_5m_ago_pct}]},
-    ...['long','short'].map((k,i)=>({title:i?'空头实际爆仓':'多头实际爆仓',unit:'USD',
+    {id:'imbalance',title:'盘口失衡',unit:'%',signed:true,rows:[{label:'当前',value:s?.imbalance_pct},{label:'5 分钟前',value:s?.imbalance_5m_ago_pct}]},
+    ...['long','short'].map((k,i)=>({id:'liquidations_'+k,title:i?'空头实际爆仓':'多头实际爆仓',unit:'USD',
       rows:series(windows,w=>d?.['reported_liquidations_'+w+'_usd']?.[k])})),
     ...Object.entries({accounts:'账户多空比',top_accounts:'大户账户多空比',top_positions:'大户持仓多空比',taker_ratio_24h:'主动买卖比'}).map(([k,title])=>({
-      title,unit:k==='taker_ratio_24h'?'24h':'比值',rows:exchanges.map(([label,v])=>({label,value:v?.[k]}))
+      id:k,title,unit:k==='taker_ratio_24h'?'24h':'比值',rows:exchanges.map(([label,v])=>({label,value:v?.[k]}))
     }))
   ]
-  return result.map(card=>({...card,rows:card.rows.filter(r=>typeof r.value==='number')}))
+  const extras:Card[]=[]
+  for(const [id,item] of Object.entries(notes.value)){
+    if(result.some(card=>card.id===id)||['spot_walls','wallet_events','heatmap'].includes(id))continue
+    const rows=Object.entries<string>(item.data_refs).map(([label,path])=>({
+      label,value:path.split('.').reduce((v,key)=>v?.[key],report.value?.observations as any)
+    }))
+    extras.push({id,title:item.title,unit:item.unit||'',rows})
+  }
+  return [...result.map(card=>({...card,rows:card.rows.filter(r=>typeof r.value==='number')})),...extras]
 })
 const signed=(v:unknown)=>typeof v==='number' && v>0?'+'+fmt(v):fmt(v)
 const age=(v:unknown)=>typeof v==='number'?fmt(v)+' 分钟':'—'
@@ -123,13 +133,13 @@ onMounted(()=>run(async()=>{
     <h2>分析历史 <small>{{history.length}}</small></h2>
     <div class="list">
      <button v-for="row in history" :key="row.report_id" :disabled="busy" :class="{chosen:row.report_id===current?.report_id}" @click="select(row.report_id)">
-      {{time(row.as_of)}}<br><strong>${{fmt(row.price_usd)}}</strong> · {{labels[row.bias]||row.bias}}
+      {{time(row.as_of)}} · v{{row.schema_version}}<br><strong>${{fmt(row.price_usd)}}</strong> · {{labels[row.bias]||row.bias}}
      </button>
     </div>
    </section>
    <article v-if="report">
     <section class="lead">
-     <small>{{importing?'预览 · 尚未保存':'已归档'}}　/　{{report.kind==='historical_review'?'历史复盘':'市场研判'}}　{{time(report.as_of)}}</small>
+     <small>{{importing?'预览 · 尚未保存':'已归档'}}　/　{{report.kind==='historical_review'?'历史复盘':'市场研判'}}　{{time(report.as_of)}} · JSON {{report.schema_version}}</small>
      <h2>{{labels[report.analysis.bias]||report.analysis.bias}}　<small>置信度 {{labels[report.analysis.confidence]||report.analysis.confidence}}</small></h2>
      <p>{{report.analysis.summary}}</p>
      <div v-if="report.analysis.watch_zones_usd?.length">观察区间　{{report.analysis.watch_zones_usd.map((z:number[])=>z.map(fmt).join(' – ')).join('　/　')}}</div>
@@ -137,15 +147,17 @@ onMounted(()=>run(async()=>{
      <small v-for="line in report.analysis.limitations" :key="line">{{line}}　</small>
     </section>
     <div class="cards">
-     <section v-for="card in cards" :key="card.title" class="indicator">
+     <section v-for="card in cards" :key="card.id" :data-indicator="card.id" class="indicator">
       <h3>{{card.title}} <small>{{card.unit}}</small></h3>
       <div v-for="row in card.rows" :key="row.label" class="reading">
        <span>{{row.label}}</span>
-       <strong :class="card.signed ? (Number(row.value)>0?'up':Number(row.value)<0?'down':'') : ''">
+       <strong v-if="typeof row.value==='number'" :class="card.signed ? (Number(row.value)>0?'up':Number(row.value)<0?'down':'') : ''">
         {{card.signed?signed(row.value):fmt(row.value)}}
        </strong>
+       <span v-else>{{row.value}}</span>
       </div>
-      <small v-if="!card.rows.length">本次未采集</small>
+      <small v-if="!card.rows.length && notes[card.id]?.status!=='missing'">本次未采集</small>
+      <IndicatorNote :item="notes[card.id]"/>
      </section>
     </div>
     <section class="indicator">
@@ -162,7 +174,8 @@ onMounted(()=>run(async()=>{
       </table>
      </div>
      <small v-else>本次未提供挂单明细</small>
-     <p v-if="report.analysis.orderbook_analysis?.summary">{{report.analysis.orderbook_analysis.summary}}</p>
+     <p v-if="!notes.spot_walls && report.analysis.orderbook_analysis?.summary">{{report.analysis.orderbook_analysis.summary}}</p>
+     <IndicatorNote :item="notes.spot_walls"/>
     </section>
     <section class="indicator">
      <h3>巨鲸地址事件 <small>历史记录</small></h3>
@@ -177,6 +190,7 @@ onMounted(()=>run(async()=>{
      </div>
      <small v-if="!events.length">本次未提供地址事件</small>
      <small v-else>{{wallet?.coverage||'公开地址事件与现货挂单分别记录。'}}</small>
+     <IndicatorNote :item="notes.wallet_events"/>
     </section>
     <section class="indicator">
      <h2>清算热力图 <small>{{map?.window}} · 模型强度 M，非美元金额</small></h2>
@@ -187,6 +201,7 @@ onMounted(()=>run(async()=>{
        <span v-for="pair in snap[side]" :key="pair[0]">{{fmt(pair[0])}} <b>{{fmt(pair[1])}}M</b>　</span>
       </p>
      </div>
+     <IndicatorNote :item="notes.heatmap"/>
     </section>
     <details><summary>数据来源与完整 JSON · {{report.report_id}}</summary><pre>{{JSON.stringify(report,null,2)}}</pre></details>
    </article>

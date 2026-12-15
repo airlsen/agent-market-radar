@@ -90,3 +90,25 @@ MIT License。交易所数据的使用与再分发遵守各数据源条款。
 - GET /api/reports 返回历史摘要，GET /api/reports/{report_id} 读取原报告
 
 在 backend 目录执行 `python -m unittest test_reports` 验证。
+
+## JSON 2.0 指标卡片
+
+保留 1.0 的 observations、analysis 和报告元数据。旧报告无需转换。新版使用新的 report_id、schema_version 为 "2.0" 并添加顶层 indicators 对象。至少提供 spot_price，引用 spot.price_usd。修订报告可通过 revision.supersedes 指向旧 ID，evaluation_eligible 设为 false，防止回测时重复统计。
+
+```json
+{
+  "indicators": {
+    "spot_price": {
+      "title": "现货参考价", "unit": "USD",
+      "data_refs": {"快照": "spot.price_usd"},
+      "status": "available", "change": null,
+      "signal": "neutral", "confidence": "low",
+      "analysis": "仅有价格快照。", "risk": "无法从单点推断趋势。"
+    }
+  }
+}
+```
+
+data_refs 的路径从 observations 开始，用点分隔，数组下标从 0 起。原始数据只存一份。内置卡沿用原有字段和排版，扩展卡以路径对应的值显示数据，建议引用标量。change 可填写相对上一份报告的变化，无对照时为 null。signal 可用 bullish、bearish、neutral、mixed、unknown，confidence 可用 high、medium、low、unknown。status 可用 available、partial、missing。缺失时用空 data_refs、unknown 方向和置信度，说明缺失原因和风险。
+
+内置 ID 为 spot_price、price_change、oi、oi_change、funding、basis、flow_spot、flow_futures、depth_bid、depth_ask、imbalance、liquidations_long、liquidations_short、accounts、top_accounts、top_positions、taker_ratio_24h、spot_walls、wallet_events、heatmap。扩展指标使用独立的英文标识符，示例包括 support、resistance、spot_cvd、futures_cvd、wallet_positions。
