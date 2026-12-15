@@ -1,0 +1,1050 @@
+{
+  "schema_version": "2.2",
+  "asset": "BTC",
+  "kind": "market_analysis",
+  "as_of": "2026-12-15T23:43:09Z",
+  "timezone": "Asia/Shanghai",
+  "provenance": "CoinGlass动态页，UTC。金额USD。主动成交按分周期表，费率按8小时主卡。",
+  "observations": {
+    "spot": {
+      "url": "https://www.coinglass.com/zh/LiquidityHeatmap/BTC?exName=agg&type=SPOT",
+      "observed_at": "2026-12-15T23:43:09Z",
+      "price_usd": 44393.3,
+      "venues": 7,
+      "imbalance_pct": 14.6,
+      "imbalance_5m_ago_pct": 10.3,
+      "depth_1pct_usd": {
+        "bid": 76160000,
+        "ask": 56770000
+      },
+      "wall_scope": {
+        "range_pct": 3,
+        "min_display_usd": 1500000,
+        "price_bucket_usd": 10
+      },
+      "walls_usd": [
+        {
+          "price": 43060,
+          "value": 5710000,
+          "side": "bid",
+          "display_age_min": 0.25,
+          "distance_pct": -3.003
+        },
+        {
+          "price": 44330,
+          "value": 5490000,
+          "side": "bid",
+          "display_age_min": 0.25,
+          "distance_pct": -0.143
+        },
+        {
+          "price": 44000,
+          "value": 4920000,
+          "side": "bid",
+          "display_age_min": 156.0,
+          "distance_pct": -0.886
+        },
+        {
+          "price": 44340,
+          "value": 4770000,
+          "side": "bid",
+          "display_age_min": 0.15,
+          "distance_pct": -0.12
+        },
+        {
+          "price": 44290,
+          "value": 3950000,
+          "side": "bid",
+          "display_age_min": 1.0,
+          "distance_pct": -0.233
+        },
+        {
+          "price": 44270,
+          "value": 3470000,
+          "side": "bid",
+          "display_age_min": 0.217,
+          "distance_pct": -0.278
+        },
+        {
+          "price": 44470,
+          "value": 3420000,
+          "side": "ask",
+          "display_age_min": 0.117,
+          "distance_pct": 0.173
+        },
+        {
+          "price": 43500,
+          "value": 3330000,
+          "side": "bid",
+          "display_age_min": 24.0,
+          "distance_pct": -2.012
+        },
+        {
+          "price": 44320,
+          "value": 3150000,
+          "side": "bid",
+          "display_age_min": 0.25,
+          "distance_pct": -0.165
+        }
+      ]
+    },
+    "derivatives": {
+      "url": "https://www.coinglass.com/currencies/BTC/futures",
+      "observed_at": "2026-12-15T23:43:04Z",
+      "reference_price_usd": 44341.9,
+      "high_24h_usd": 46168.9,
+      "low_24h_usd": 43656.6,
+      "oi_usd": 34090000000,
+      "price_change_pct": {
+        "5m": 0.25,
+        "15m": -0.4,
+        "30m": -1.25,
+        "1h": -1.44,
+        "4h": -2.67,
+        "24h": -2.91
+      },
+      "oi_changes": {
+        "columns": [
+          "usd",
+          "pct"
+        ],
+        "5m": [
+          51100000,
+          0.15
+        ],
+        "15m": [
+          -68300000,
+          -0.2
+        ],
+        "30m": [
+          -431500000,
+          -1.25
+        ],
+        "1h": [
+          -417600000,
+          -1.21
+        ],
+        "4h": [
+          -953200000,
+          -2.72
+        ],
+        "24h": [
+          -278400000,
+          -0.81
+        ]
+      },
+      "funding_rate_pct": 0.0074,
+      "funding_interval_hours": 8,
+      "funding_annualized_pct": 8.1,
+      "exchanges": {
+        "Binance": {
+          "accounts": 2.4758,
+          "top_accounts": 2.8285,
+          "top_positions": 1.9849,
+          "taker_ratio_24h": 1.0124,
+          "perp_basis_pct": -0.057
+        },
+        "OKX": {
+          "accounts": 2.39,
+          "top_accounts": 0.3514,
+          "top_positions": 0.9102,
+          "taker_ratio_24h": 0.9765
+        }
+      },
+      "net_taker_5m_usd": {
+        "spot": 1300000,
+        "futures": 39700000
+      },
+      "net_taker_15m_usd": {
+        "spot": -9500000,
+        "futures": -29700000
+      },
+      "net_taker_30m_usd": {
+        "spot": -43000000,
+        "futures": -245100000
+      },
+      "net_taker_1h_usd": {
+        "spot": -56000000,
+        "futures": -312000000
+      },
+      "net_taker_4h_usd": {
+        "spot": -147300000,
+        "futures": -611100000
+      },
+      "net_taker_24h_usd": {
+        "spot": -308200000,
+        "futures": -193000000
+      },
+      "reported_liquidations_1h_usd": {
+        "long": 16780000,
+        "short": 181810
+      },
+      "reported_liquidations_4h_usd": {
+        "long": 22950000,
+        "short": 456750
+      },
+      "reported_liquidations_24h_usd": {
+        "long": 179390000,
+        "short": 114240000
+      }
+    },
+    "heatmap": {
+      "url": "https://www.coinglass.com/zh/LiquidationHeatMap/BTC?mode=coin",
+      "model": null,
+      "unit": "displayed_intensity_M",
+      "window": "24h",
+      "columns": [
+        "price_usd",
+        "intensity_M"
+      ],
+      "price_step_usd": 40.04,
+      "snapshots": [
+        {
+          "at": "2026-12-15T23:42:00Z",
+          "upper": [
+            [
+              45446,
+              30.6
+            ],
+            [
+              45927,
+              40.6
+            ],
+            [
+              46127,
+              84.2
+            ],
+            [
+              46287,
+              42
+            ],
+            [
+              46567,
+              50.3
+            ]
+          ],
+          "lower": [
+            [
+              44085,
+              21.9
+            ],
+            [
+              43644,
+              73.7
+            ],
+            [
+              43444,
+              104.4
+            ],
+            [
+              43204,
+              42.3
+            ],
+            [
+              43044,
+              42.5
+            ]
+          ],
+          "lower_share_pct": 56,
+          "upper_share_pct": 44,
+          "lower_intensity_M": 861.3,
+          "upper_intensity_M": 690.4
+        },
+        {
+          "at": "2026-12-15T21:14:00Z",
+          "upper": [
+            [
+              45947,
+              40.6
+            ],
+            [
+              46113,
+              95.6
+            ],
+            [
+              46279,
+              42
+            ],
+            [
+              46404,
+              28.7
+            ],
+            [
+              46570,
+              50.3
+            ]
+          ],
+          "lower": [
+            [
+              45199,
+              95.6
+            ],
+            [
+              45032,
+              57.5
+            ],
+            [
+              44575,
+              49.6
+            ],
+            [
+              43619,
+              60.3
+            ],
+            [
+              43453,
+              78.1
+            ]
+          ],
+          "lower_share_pct": 61,
+          "upper_share_pct": 39,
+          "lower_intensity_M": 1110,
+          "upper_intensity_M": 723.3
+        }
+      ]
+    },
+    "wallet_activity": {
+      "url": "https://www.coinglass.com/currencies/BTC/futures",
+      "observed_at": "2026-12-15T23:43:04Z",
+      "venue": "Hyperliquid",
+      "long_usd": 681580000,
+      "short_usd": 830260000,
+      "long_addresses": 183,
+      "short_addresses": 197,
+      "ratio": 0.82,
+      "live_positions": [
+        {
+          "address": "0x5d2822d7cf7f3aeefa3b92826645b5838b75caca",
+          "side": "long",
+          "position_usd": 65570000,
+          "entry_usd": 42926.3,
+          "liquidation_price_usd": 33613.8,
+          "leverage": 20,
+          "unrealized_pnl_usd": 2050000,
+          "url": "https://app.hyperliquid.xyz/explorer/address/0x5d2822d7cf7f3aeefa3b92826645b5838b75caca"
+        },
+        {
+          "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+          "side": "short",
+          "position_usd": 57220000,
+          "entry_usd": 47502.3,
+          "liquidation_price_usd": 57941.6,
+          "leverage": 30,
+          "unrealized_pnl_usd": 4120000,
+          "url": "https://app.hyperliquid.xyz/explorer/address/0x7fdafde5cfb5465924316eced2d3715494c517d1"
+        },
+        {
+          "address": "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2",
+          "side": "short",
+          "position_usd": 49090000,
+          "entry_usd": 71628.9,
+          "liquidation_price_usd": 55858.2,
+          "leverage": 3.6,
+          "unrealized_pnl_usd": 30260000,
+          "url": "https://app.hyperliquid.xyz/explorer/address/0x218a65e21eddeece7a9df38c6bbdd89f692b7da2"
+        }
+      ],
+      "coverage": "CoinGlass可见榜单前三笔"
+    },
+    "wall_changes": [
+      {
+        "venue": "CoinGlass 聚合",
+        "market": "spot",
+        "side": "bid",
+        "price": 43060,
+        "at": "2026-12-15T23:43:09Z",
+        "previous_at": "2026-12-15T23:43:04Z",
+        "previous_usd": 6290000,
+        "current_usd": 5710000
+      },
+      {
+        "venue": "CoinGlass 聚合",
+        "market": "spot",
+        "side": "bid",
+        "price": 44330,
+        "at": "2026-12-15T23:43:09Z",
+        "previous_at": "2026-12-15T23:43:04Z",
+        "previous_usd": 3200000,
+        "current_usd": 5490000
+      },
+      {
+        "venue": "CoinGlass 聚合",
+        "market": "spot",
+        "side": "bid",
+        "price": 44000,
+        "at": "2026-12-15T23:43:09Z",
+        "previous_at": "2026-12-15T23:43:04Z",
+        "previous_usd": 3830000,
+        "current_usd": 4920000
+      },
+      {
+        "venue": "CoinGlass 聚合",
+        "market": "spot",
+        "side": "bid",
+        "price": 44290,
+        "at": "2026-12-15T23:43:09Z",
+        "previous_at": "2026-12-15T23:43:04Z",
+        "previous_usd": 4090000,
+        "current_usd": 3950000
+      },
+      {
+        "venue": "CoinGlass 聚合",
+        "market": "spot",
+        "side": "bid",
+        "price": 44270,
+        "at": "2026-12-15T23:43:09Z",
+        "previous_at": "2026-12-15T23:43:04Z",
+        "previous_usd": 3220000,
+        "current_usd": 3470000
+      },
+      {
+        "venue": "CoinGlass 聚合",
+        "market": "spot",
+        "side": "bid",
+        "price": 43500,
+        "at": "2026-12-15T23:43:09Z",
+        "previous_at": "2026-12-15T23:43:04Z",
+        "previous_usd": 2800000,
+        "current_usd": 3330000
+      },
+      {
+        "venue": "CoinGlass 聚合",
+        "market": "spot",
+        "side": "bid",
+        "price": 44320,
+        "at": "2026-12-15T23:43:09Z",
+        "previous_at": "2026-12-15T23:43:04Z",
+        "previous_usd": 2970000,
+        "current_usd": 3150000
+      }
+    ],
+    "footprint": {
+      "venue": "Binance",
+      "market": "spot",
+      "unit": "USD",
+      "pair": "BTCUSDT",
+      "window": "15m",
+      "start": "2026-12-15T23:30:00Z",
+      "at": "2026-12-15T23:43:09Z",
+      "status": "forming",
+      "poc": 44250,
+      "value_area": [
+        44200,
+        44350
+      ],
+      "open": 44420.5,
+      "high": 44431.3,
+      "low": 44166.7,
+      "last": 44373.6,
+      "buy_usd": 8840000,
+      "sell_usd": 8730000,
+      "delta_usd": 111000,
+      "summary": "44,200档净卖97.8万，低点回升206.9美元，有初步承接。",
+      "reaction": "回到成交最密集的44,250上方，尚未收复开盘价。",
+      "levels": [
+        {
+          "price": 44400,
+          "sells": "269K",
+          "buys": "438K",
+          "reading": "买方占优但未站稳"
+        },
+        {
+          "price": 44350,
+          "sells": "720K",
+          "buys": "1.02M",
+          "reading": "净买30万"
+        },
+        {
+          "price": 44300,
+          "sells": "1.70M",
+          "buys": "1.77M",
+          "reading": "接近平衡"
+        },
+        {
+          "price": 44250,
+          "sells": "2.54M",
+          "buys": "3.04M",
+          "reading": "成交集中，主动买入偏多"
+        },
+        {
+          "price": 44200,
+          "sells": "3.00M",
+          "buys": "2.02M",
+          "reading": "卖压较大后反弹"
+        }
+      ],
+      "url": "https://www.coinglass.com/footprint/BTC"
+    },
+    "price_absorption": [
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-15T23:43:09Z",
+        "window": "15m",
+        "price": 44400,
+        "sell_usd": 269000.0,
+        "buy_usd": 438000.0,
+        "reaction": "未收盘 · 回到成交最密集的44,250上方，尚未收复开盘价。",
+        "reading": "买方占优但未站稳"
+      },
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-15T23:43:09Z",
+        "window": "15m",
+        "price": 44350,
+        "sell_usd": 720000.0,
+        "buy_usd": 1020000.0,
+        "reaction": "未收盘 · 回到成交最密集的44,250上方，尚未收复开盘价。",
+        "reading": "净买30万"
+      },
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-15T23:43:09Z",
+        "window": "15m",
+        "price": 44300,
+        "sell_usd": 1700000.0,
+        "buy_usd": 1770000.0,
+        "reaction": "未收盘 · 回到成交最密集的44,250上方，尚未收复开盘价。",
+        "reading": "接近平衡"
+      },
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-15T23:43:09Z",
+        "window": "15m",
+        "price": 44250,
+        "sell_usd": 2540000.0,
+        "buy_usd": 3040000.0,
+        "reaction": "未收盘 · 回到成交最密集的44,250上方，尚未收复开盘价。",
+        "reading": "成交集中，主动买入偏多"
+      },
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-15T23:43:09Z",
+        "window": "15m",
+        "price": 44200,
+        "sell_usd": 3000000.0,
+        "buy_usd": 2020000.0,
+        "reaction": "未收盘 · 回到成交最密集的44,250上方，尚未收复开盘价。",
+        "reading": "卖压较大后反弹"
+      }
+    ]
+  },
+  "analysis": {
+    "summary": "多头集中清算后，44,200出现初步承接，反弹未确认反转。",
+    "bias": "bearish",
+    "confidence": "low",
+    "invalidation": "站稳44,470且15分钟及1小时现货净买。",
+    "limitations": [
+      "缺币量OI、连续CVD及历史费率分位。",
+      "足迹未收盘，页面报价有时差，24小时主动成交和费率摘要与表格不同。"
+    ],
+    "market_regime": {
+      "state": "急跌后反弹",
+      "trend": "4小时跌2.67%",
+      "demand": "5分钟净买，15分钟仍净卖",
+      "leverage": "美元OI下降，币量未知",
+      "support": "44,167至44,250",
+      "liquidation": "1小时多头清算1678万美元",
+      "reversal": "需站稳44,470且现货持续转强"
+    }
+  },
+  "group_analysis": {
+    "market_price": {
+      "signal": "bearish",
+      "confidence": "medium",
+      "summary": "4小时跌2.67%，5分钟涨0.25%。",
+      "risk": "未越过44,431前反弹可能回落。",
+      "change": "较05:15下跌929.8美元。",
+      "key_levels": {
+        "support": [
+          44250,
+          44200,
+          44166.7,
+          44085,
+          44000,
+          43644,
+          43444
+        ],
+        "resistance": [
+          44431.3,
+          44470,
+          44560,
+          45000,
+          45200,
+          45446
+        ]
+      }
+    },
+    "capital_flow": {
+      "signal": "mixed",
+      "confidence": "medium",
+      "summary": "5分钟现货与合约净买130万和3970万，1小时仍净卖5600万和3.12亿。",
+      "risk": "窗口重叠，24小时表格和摘要不一致，采用表格。",
+      "change": "4小时合约从净买4.221亿转为净卖6.111亿。"
+    },
+    "open_interest": {
+      "signal": "mixed",
+      "confidence": "low",
+      "summary": "4小时美元OI跌2.72%，与价格跌幅接近。",
+      "risk": "币量未知，不能确认集中平仓规模。",
+      "change": "美元OI下降约8.3亿。"
+    },
+    "funding_basis": {
+      "signal": "neutral",
+      "confidence": "low",
+      "summary": "费率+0.0074%每8小时，币安永续贴水0.057%。",
+      "risk": "摘要0.0068%与主卡不同，缺分位。",
+      "change": "主卡从0.0085%下降。"
+    },
+    "long_short": {
+      "signal": "mixed",
+      "confidence": "low",
+      "summary": "币安大户持仓比1.9849，OKX为0.9102。",
+      "risk": "账户数不等于资金规模。",
+      "change": "OKX大户持仓比从0.697回升。"
+    },
+    "orderbook": {
+      "signal": "bullish",
+      "confidence": "low",
+      "summary": "44,320至44,340三档买单1341万美元。",
+      "risk": "仅挂9至15秒，随时可能撤走。",
+      "change": "失衡从+2.3%升至+14.6%。"
+    },
+    "liquidation": {
+      "signal": "mixed",
+      "confidence": "medium",
+      "summary": "下方43,444强度104.4M，上方46,127为84.2M。",
+      "risk": "模型强度非美元金额，网格变化不能反推爆仓。",
+      "change": "下方占比从61%降至56%。"
+    },
+    "whales": {
+      "signal": "mixed",
+      "confidence": "low",
+      "summary": "样本空仓金额占55%。",
+      "risk": "地址退出可见榜单无法确认爆仓。",
+      "change": "此前0x1f25…f925已不在可见榜单。"
+    },
+    "actual_liquidations": {
+      "signal": "bearish",
+      "confidence": "medium",
+      "summary": "1小时报告清算约99%来自多头。",
+      "risk": "无法归因到具体价位或地址。",
+      "change": "1小时多头清算由10.44万增至1678万美元。"
+    },
+    "price_absorption": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "单一交易所样本，分档金额有舍入，无法确定交易者身份。",
+      "summary": "未收盘 · 44,200档净卖97.8万，低点回升206.9美元，有初步承接。"
+    }
+  },
+  "indicators": {
+    "spot_price": {
+      "signal": "bearish",
+      "confidence": "medium",
+      "risk": "未越过44,431前反弹可能回落。",
+      "title": "现货参考价",
+      "status": "available",
+      "analysis": "4小时跌2.67%，5分钟涨0.25%。",
+      "data_refs": {
+        "观测": "spot.price_usd"
+      }
+    },
+    "price_change": {
+      "signal": "bearish",
+      "confidence": "medium",
+      "risk": "未越过44,431前反弹可能回落。",
+      "title": "价格涨跌幅",
+      "status": "available",
+      "analysis": "4小时跌2.67%，5分钟涨0.25%。",
+      "data_refs": {
+        "观测": "derivatives.price_change_pct"
+      }
+    },
+    "support": {
+      "signal": "bullish",
+      "confidence": "low",
+      "risk": "仅挂9至15秒，随时可能撤走。",
+      "title": "支撑观察",
+      "status": "available",
+      "analysis": "44,320至44,340三档买单1341万美元。",
+      "data_refs": {
+        "1": "spot.walls_usd.1.price",
+        "2": "spot.walls_usd.2.price",
+        "3": "spot.walls_usd.3.price",
+        "4": "spot.walls_usd.4.price",
+        "5": "spot.walls_usd.5.price",
+        "7": "spot.walls_usd.7.price",
+        "8": "spot.walls_usd.8.price"
+      }
+    },
+    "resistance": {
+      "signal": "bullish",
+      "confidence": "low",
+      "risk": "仅挂9至15秒，随时可能撤走。",
+      "title": "压力观察",
+      "status": "available",
+      "analysis": "44,320至44,340三档买单1341万美元。",
+      "data_refs": {
+        "6": "spot.walls_usd.6.price"
+      }
+    },
+    "flow_spot": {
+      "signal": "mixed",
+      "confidence": "medium",
+      "risk": "窗口重叠，24小时表格和摘要不一致，采用表格。",
+      "title": "现货净主动成交",
+      "status": "available",
+      "analysis": "5分钟现货与合约净买130万和3970万，1小时仍净卖5600万和3.12亿。",
+      "data_refs": {
+        "5m": "derivatives.net_taker_5m_usd.spot",
+        "15m": "derivatives.net_taker_15m_usd.spot",
+        "30m": "derivatives.net_taker_30m_usd.spot",
+        "1h": "derivatives.net_taker_1h_usd.spot",
+        "4h": "derivatives.net_taker_4h_usd.spot",
+        "24h": "derivatives.net_taker_24h_usd.spot"
+      }
+    },
+    "flow_futures": {
+      "signal": "mixed",
+      "confidence": "medium",
+      "risk": "窗口重叠，24小时表格和摘要不一致，采用表格。",
+      "title": "合约净主动成交",
+      "status": "available",
+      "analysis": "5分钟现货与合约净买130万和3970万，1小时仍净卖5600万和3.12亿。",
+      "data_refs": {
+        "5m": "derivatives.net_taker_5m_usd.futures",
+        "15m": "derivatives.net_taker_15m_usd.futures",
+        "30m": "derivatives.net_taker_30m_usd.futures",
+        "1h": "derivatives.net_taker_1h_usd.futures",
+        "4h": "derivatives.net_taker_4h_usd.futures",
+        "24h": "derivatives.net_taker_24h_usd.futures"
+      }
+    },
+    "oi": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "币量未知，不能确认集中平仓规模。",
+      "title": "合约持仓量 OI",
+      "status": "available",
+      "analysis": "4小时美元OI跌2.72%，与价格跌幅接近。",
+      "data_refs": {
+        "观测": "derivatives.oi_usd"
+      }
+    },
+    "oi_change": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "币量未知，不能确认集中平仓规模。",
+      "title": "持仓变化",
+      "status": "available",
+      "analysis": "4小时美元OI跌2.72%，与价格跌幅接近。",
+      "data_refs": {
+        "观测": "derivatives.oi_changes"
+      }
+    },
+    "funding": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "摘要0.0068%与主卡不同，缺分位。",
+      "title": "资金费率",
+      "status": "partial",
+      "analysis": "费率+0.0074%每8小时，币安永续贴水0.057%。",
+      "data_refs": {
+        "观测": "derivatives.funding_rate_pct"
+      }
+    },
+    "basis": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "摘要0.0068%与主卡不同，缺分位。",
+      "title": "永续合约基差",
+      "status": "partial",
+      "analysis": "费率+0.0074%每8小时，币安永续贴水0.057%。",
+      "data_refs": {
+        "观测": "derivatives.exchanges.Binance.perp_basis_pct"
+      }
+    },
+    "accounts": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "账户数不等于资金规模。",
+      "title": "账户多空比",
+      "status": "available",
+      "analysis": "币安大户持仓比1.9849，OKX为0.9102。",
+      "data_refs": {
+        "Binance": "derivatives.exchanges.Binance.accounts",
+        "OKX": "derivatives.exchanges.OKX.accounts"
+      }
+    },
+    "top_accounts": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "账户数不等于资金规模。",
+      "title": "大户账户多空比",
+      "status": "available",
+      "analysis": "币安大户持仓比1.9849，OKX为0.9102。",
+      "data_refs": {
+        "Binance": "derivatives.exchanges.Binance.top_accounts",
+        "OKX": "derivatives.exchanges.OKX.top_accounts"
+      }
+    },
+    "top_positions": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "账户数不等于资金规模。",
+      "title": "大户持仓多空比",
+      "status": "available",
+      "analysis": "币安大户持仓比1.9849，OKX为0.9102。",
+      "data_refs": {
+        "Binance": "derivatives.exchanges.Binance.top_positions",
+        "OKX": "derivatives.exchanges.OKX.top_positions"
+      }
+    },
+    "taker_ratio_24h": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "账户数不等于资金规模。",
+      "title": "主动买卖比",
+      "status": "available",
+      "analysis": "币安大户持仓比1.9849，OKX为0.9102。",
+      "data_refs": {
+        "Binance": "derivatives.exchanges.Binance.taker_ratio_24h",
+        "OKX": "derivatives.exchanges.OKX.taker_ratio_24h"
+      }
+    },
+    "depth_bid": {
+      "signal": "bullish",
+      "confidence": "low",
+      "risk": "仅挂9至15秒，随时可能撤走。",
+      "title": "现货买盘深度",
+      "status": "available",
+      "analysis": "44,320至44,340三档买单1341万美元。",
+      "data_refs": {
+        "观测": "spot.depth_1pct_usd.bid"
+      }
+    },
+    "depth_ask": {
+      "signal": "bullish",
+      "confidence": "low",
+      "risk": "仅挂9至15秒，随时可能撤走。",
+      "title": "现货卖盘深度",
+      "status": "available",
+      "analysis": "44,320至44,340三档买单1341万美元。",
+      "data_refs": {
+        "观测": "spot.depth_1pct_usd.ask"
+      }
+    },
+    "imbalance": {
+      "signal": "bullish",
+      "confidence": "low",
+      "risk": "仅挂9至15秒，随时可能撤走。",
+      "title": "盘口失衡",
+      "status": "available",
+      "analysis": "44,320至44,340三档买单1341万美元。",
+      "data_refs": {
+        "观测": "spot.imbalance_pct"
+      }
+    },
+    "spot_walls": {
+      "signal": "bullish",
+      "confidence": "low",
+      "risk": "仅挂9至15秒，随时可能撤走。",
+      "title": "现货大额挂单",
+      "status": "available",
+      "analysis": "44,320至44,340三档买单1341万美元。",
+      "data_refs": {
+        "观测": "spot.walls_usd"
+      }
+    },
+    "heatmap": {
+      "signal": "mixed",
+      "confidence": "medium",
+      "risk": "模型强度非美元金额，网格变化不能反推爆仓。",
+      "title": "清算热力图",
+      "status": "available",
+      "analysis": "下方43,444强度104.4M，上方46,127为84.2M。",
+      "data_refs": {
+        "观测": "heatmap.snapshots"
+      }
+    },
+    "liquidations_long": {
+      "signal": "bearish",
+      "confidence": "medium",
+      "risk": "无法归因到具体价位或地址。",
+      "title": "多头实际爆仓",
+      "status": "available",
+      "analysis": "1小时报告清算约99%来自多头。",
+      "data_refs": {
+        "1h": "derivatives.reported_liquidations_1h_usd.long",
+        "4h": "derivatives.reported_liquidations_4h_usd.long",
+        "24h": "derivatives.reported_liquidations_24h_usd.long"
+      }
+    },
+    "liquidations_short": {
+      "signal": "bearish",
+      "confidence": "medium",
+      "risk": "无法归因到具体价位或地址。",
+      "title": "空头实际爆仓",
+      "status": "available",
+      "analysis": "1小时报告清算约99%来自多头。",
+      "data_refs": {
+        "1h": "derivatives.reported_liquidations_1h_usd.short",
+        "4h": "derivatives.reported_liquidations_4h_usd.short",
+        "24h": "derivatives.reported_liquidations_24h_usd.short"
+      }
+    },
+    "wallet_positions": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "地址退出可见榜单无法确认爆仓。",
+      "title": "巨鲸当前持仓",
+      "status": "partial",
+      "analysis": "样本空仓金额占55%。",
+      "data_refs": {
+        "多仓 USD": "wallet_activity.long_usd",
+        "空仓 USD": "wallet_activity.short_usd",
+        "公开仓位": "wallet_activity.live_positions"
+      }
+    },
+    "wallet_events": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "巨鲸地址事件",
+      "status": "missing",
+      "analysis": "未确认开平事件",
+      "data_refs": {}
+    },
+    "futures_walls": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "合约大额挂单",
+      "status": "missing",
+      "analysis": "未获取合约盘口",
+      "data_refs": {}
+    },
+    "spot_trades": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "现货大额成交",
+      "status": "missing",
+      "analysis": "缺逐笔成交",
+      "data_refs": {}
+    },
+    "spot_cvd": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "现货 CVD",
+      "status": "missing",
+      "analysis": "缺连续现货序列",
+      "data_refs": {}
+    },
+    "futures_cvd": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "合约 CVD",
+      "status": "missing",
+      "analysis": "缺连续合约序列",
+      "data_refs": {}
+    },
+    "oi_btc": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "BTC 数量持仓",
+      "status": "missing",
+      "analysis": "缺同口径币量",
+      "data_refs": {}
+    },
+    "funding_percentile": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "资金费率分位",
+      "status": "missing",
+      "analysis": "缺历史结算明细",
+      "data_refs": {}
+    },
+    "price_absorption": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "单一交易所样本，分档金额有舍入，无法确定交易者身份。",
+      "title": "关键价位成交与吸收",
+      "status": "partial",
+      "analysis": "未收盘 · 44,200档净卖97.8万，低点回升206.9美元，有初步承接。",
+      "data_refs": {
+        "分价成交": "price_absorption",
+        "来源": "footprint.url"
+      }
+    }
+  },
+  "forecasts": [
+    {
+      "horizon": "15m",
+      "base": "低位反弹",
+      "bull": "站上44,431。",
+      "bear": "失守44,250。"
+    },
+    {
+      "horizon": "1h",
+      "base": "震荡",
+      "bull": "现货净买并守住44,470。",
+      "bear": "跌破44,167。"
+    },
+    {
+      "horizon": "4h",
+      "base": "震荡偏弱",
+      "bull": "站稳44,470且现货转正，观察44,560。",
+      "bear": "44,167失守且净卖扩大，关注44,085及44,000。"
+    },
+    {
+      "horizon": "24h",
+      "base": "弱势整理",
+      "bull": "收复45,000并回踩守住，观察45,200。",
+      "bear": "失守44,000且清算持续，关注43,657及43,444。"
+    },
+    {
+      "horizon": "3-7d",
+      "base": "震荡，低置信度",
+      "bull": "现货持续净买并站上45,446，关注46,127。",
+      "bear": "日线失守43,444，观察43,204及43,044。"
+    }
+  ],
+  "disclaimer": "市场状态评估，仅供研究，不构成投资建议。",
+  "comparison": {
+    "previous_report_id": "btc-20261215T211500Z-v22",
+    "previous_as_of": "2026-12-15T21:15:00Z",
+    "spot_change_usd": -929.8,
+    "spot_change_pct": -2.0515,
+    "imbalance_change_pp": 12.3,
+    "oi_change_usd_approx": -830000000,
+    "lower_share_change_pp": -5
+  },
+  "report_id": "btc-20261215T234309Z-v22",
+  "data_quality": {
+    "missing": [
+      "wallet_events",
+      "futures_walls",
+      "spot_trades",
+      "spot_cvd",
+      "futures_cvd",
+      "oi_btc",
+      "funding_percentile"
+    ],
+    "partial": [
+      "funding",
+      "basis",
+      "wallet_positions",
+      "price_absorption"
+    ]
+  }
+}
