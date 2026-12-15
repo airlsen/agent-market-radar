@@ -52,7 +52,7 @@ const groups=computed(()=>{
 </script>
 <template>
 <MarketSummary :r="r" :preview="preview" :items="Object.values(items)"/>
-<div class="groups" :class="{modern:r.schema_version==='2.2'}">
+<div class="groups">
 <section v-for="g in groups" :key="g.id" class="indicator" :data-group="g.id">
  <h3>{{g.title}} <small v-if="g.insights && g.insights.signal!=='unknown'" :class="g.insights.signal">{{labels[g.insights.signal]}} · 置信度 {{labels[g.insights.confidence]}}</small></h3>
  <div class="figures">
@@ -74,7 +74,9 @@ const groups=computed(()=>{
 </template>
 <style>
 .archive article{font-variant-numeric:tabular-nums}
-.archive .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.archive .groups{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px}
+.archive .groups>.indicator{flex:1 1 calc(50% - 8px);box-sizing:border-box}
+.archive .groups>:is([data-group=liquidation],[data-group=whales]){flex-basis:100%}
 .archive .indicator,.archive .lead{min-width:0;padding:20px;background:#121e2c;border-radius:15px}
 .archive .lead{background:linear-gradient(120deg,#193635,#132233);margin-bottom:16px}
 .archive article small{color:#9caec1;font-size:12px;font-weight:400}
@@ -101,11 +103,7 @@ const groups=computed(()=>{
 .archive code{display:block;user-select:all;color:#a7e6bd;margin:5px 0}
 .archive .switch button{background:#203248;color:#bfcfde;border:0;padding:6px 14px;border-radius:6px}
 .archive .switch button[aria-pressed=true]{background:#20483d;color:#acf0cb}
-@container(min-width:681px){
- .archive .groups:not(.modern) [data-group=liquidation],.archive [data-group=whales]{grid-column:1/-1}
- .archive .groups:not(.modern) [data-group=liquidation] .figures{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start}
-}
-@container(max-width:680px){.archive .groups{grid-template-columns:1fr}.archive .indicator{padding:16px}}
+@container(max-width:680px){.archive .groups>.indicator{flex-basis:100%;padding:16px}}
 .archive .figures{min-width:0}
 .archive .switch{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
 .archive .figures select{background:#203248;color:#cde2ed;border:0;border-radius:6px;padding:6px;max-width:100%}
