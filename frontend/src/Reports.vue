@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import ReportGroups from './components/reports/ReportGroups.vue'
 import {type Report,labels,num as fmt,time} from './components/reports/shared'
 defineEmits(['market'])
@@ -57,18 +57,70 @@ function save(){
     history.value=await api()
   })
 }
-onMounted(()=>run(async()=>{
-  history.value=await api()
-  if(history.value.length)current.value=await api('/'+encodeURIComponent(history.value[0].report_id))
-}))
+const autoKey='radar.autoSync'
+const automatic=ref(localStorage.getItem(autoKey)==='1')
+const syncing=ref(false)
+const syncMessage=ref('')
+const syncError=ref('')
+let timer:number|undefined
+
+async function syncReports(){
+  if(syncing.value||busy.value||importing.value)return
+  syncing.value=true
+  syncError.value=''
+  try{
+    const result=await api('/sync','{}')
+    const entries:Entry[]=await api()
+    const latest=entries[0]
+    const following=!current.value||current.value.report_id===history.value[0]?.report_id
+    history.value=entries
+    if(!importing.value&&!busy.value&&following&&latest&&current.value?.report_id!==latest.report_id){
+      const selected=current.value
+      const doc=await api('/'+encodeURIComponent(latest.report_id))
+      if(!importing.value&&!busy.value&&current.value===selected)current.value=doc
+    }
+    const source=result.source==='local'?'部署目录':'项目目录'
+    syncMessage.value=source+' · 新增 '+result.added+' 份'+(result.remaining?' · 待处理 '+result.remaining+' 份':'')
+    syncError.value=[result.warning,...result.errors].filter(Boolean).join(' · ')
+  }catch(e){
+    syncMessage.value=''
+    syncError.value=e instanceof Error?e.message:'同步失败，请稍后重试'
+  }finally{syncing.value=false}
+}
+function autoTick(){
+  if(automatic.value&&!document.hidden)void syncReports()
+}
+function changeAuto(){
+  localStorage.setItem(autoKey,automatic.value?'1':'0')
+  autoTick()
+}
+onMounted(async()=>{
+  timer=window.setInterval(autoTick,60000)
+  document.addEventListener('visibilitychange',autoTick)
+  await run(async()=>{
+    history.value=await api()
+    if(history.value.length)current.value=await api('/'+encodeURIComponent(history.value[0].report_id))
+  })
+  autoTick()
+})
+onUnmounted(()=>{
+  window.clearInterval(timer)
+  document.removeEventListener('visibilitychange',autoTick)
+})
 </script>
 
 <template>
  <main class="main archive">
   <div class="bar"><button class="mobile" @click="$emit('market')">市场总览</button>
     <span>ATLAS　/　BTC　 ·　北京时间</span>
+    <div v-if="!importing" class="sync">
+      <label><input type="checkbox" v-model="automatic" @change="changeAuto">每分钟同步</label>
+      <button :disabled="busy||syncing" @click="syncReports">{{syncing?'同步中…':'同步报告'}}</button>
+    </div>
     <button :disabled="busy" @click="toggle">{{ importing?'取消导入':'＋ 导入分析' }}</button>
   </div>
+  <p v-if="!importing&&syncMessage" role="status">{{syncMessage}}</p>
+  <p v-if="!importing&&syncError" role="alert" class="err">{{syncError}}</p>
   <p v-if="error" role="alert" class="err">{{error}}</p>
   <p v-if="notice" role="status">{{notice}}</p>
   <section v-if="importing">
@@ -97,7 +149,10 @@ onMounted(()=>run(async()=>{
 </template>
 <style scoped>
 .archive{padding:clamp(16px,3vw,46px);font-size:14px;line-height:1.7;overflow-wrap:anywhere}
-.bar,.layout{display:flex;gap:18px}.bar{justify-content:space-between;align-items:center;margin-bottom:26px;color:#98afbf;font-size:12px}
+.bar,.layout{display:flex;gap:18px}.sync,.sync label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sync{margin-left:auto;gap:14px}.sync button{background:#233d50;color:#c7e9f2}
+.sync input{accent-color:#74dab6}
+.bar{flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:26px;color:#98afbf;font-size:12px}
 .layout{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:start}.single{grid-template-columns:1fr}
 section,details{padding:21px;background:#121e2c;border-radius:15px;margin-bottom:16px;min-width:0}
 .lead{background:linear-gradient(120deg,#193635,#132233)}
@@ -110,5 +165,5 @@ strong{font-size:17px;font-variant-numeric:tabular-nums}b,[role=status]{color:#a
 textarea,pre{display:block;width:100%;padding:14px;background:#0b131f;color:#cedce9;border:1px solid #2f4356;border-radius:9px;margin:16px 0}
 textarea{height:150px}pre{white-space:pre-wrap;max-height:450px;overflow:auto}summary{cursor:pointer}input{max-width:100%}.mobile{display:none}
 @media(max-width:1000px){.layout{grid-template-columns:1fr}.list{max-height:145px}}
-@media(max-width:760px){.mobile{display:block}.bar span{display:none}}
+@media(max-width:760px){.sync{order:3;flex-basis:100%;justify-content:space-between}.mobile{display:block}.bar span{display:none}}
 </style>

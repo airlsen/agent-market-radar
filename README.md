@@ -163,3 +163,11 @@ data_refs 的路径从 observations 开始，用点分隔，数组下标从 0 �
 python -c 'import json, test_report22; print(json.dumps(test_report22.fixture(), ensure_ascii=False, indent=2))' > demo22.json
 python -m unittest test_reports test_report22
 ```
+
+## 从项目同步分析报告
+
+报告页点击「同步报告」即可把项目中的公开报告导入当前 SQLite 库。勾选「每分钟同步」后立即同步，报告页可见时每 60 秒同步一次，切回页面也会检查。开关默认关闭，选择保存在当前浏览器。查看旧报告时不会自动跳回最新一份。关闭页面后无后台定时任务。
+
+后端 POST /api/reports/sync 默认读取 airlsen/agent-market-radar 的 feat/btc-report-import 分支 docs/btc-reports/index.json 与新增 JSON，服务器需能访问 raw.githubusercontent.com。远端索引不可用时会明确提示并尝试部署目录。设置 RADAR_REPORT_SOURCE=local 可仅读取本地目录，此时部署需包含 docs/btc-reports 并自行更新文件。静态文件缓存可能延迟更新。无需向浏览器提供访问令牌。
+
+目录公开，仅收录公开市场研判，禁止包含个人账户、私人仓位、聊天记录和密钥。报告名为 report_id 加 .json，索引 version 为 1，reports 按编号映射原始文件字节的 SHA-256 小写十六进制值。报告和索引必须在同一次提交更新，保留历史条目，不改写旧报告。每次按编号倒序最多处理 20 份，存在待处理项时可再次点击。复用 2.2 校验，逐份核对后入库，重复项跳过，冲突保留数据库原文。同步不删除本地历史。更新项目后需重新构建前端并重启后端。

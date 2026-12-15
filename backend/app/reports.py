@@ -211,6 +211,11 @@ def routes(connection):
                 json_extract(document, '$.schema_version') AS schema_version
                 FROM analysis_reports ORDER BY as_of DESC,saved_at DESC""")]
 
+    @api.post('/sync')
+    def sync_reports():
+        from .report_sync import sync
+        return sync(connection)
+
     @api.get('/{report_id}')
     def detail(report_id: str):
         with closing(connection()) as db:
