@@ -75,10 +75,33 @@ def validate_indicators(doc):
     require('spot.price_usd' in items['spot_price']['data_refs'].values(), 'indicators.spot_price.data_refs')
 
 
+GROUPS = ('market_price','capital_flow','open_interest','funding_basis',
+          'long_short','orderbook','liquidation','whales')
+
+
+def validate_groups(doc):
+    groups = doc.get('group_analysis')
+    require(isinstance(groups, dict), 'group_analysis')
+    for name in GROUPS:
+        item = groups.get(name)
+        path = 'group_analysis.' + name
+        require(isinstance(item, dict), path)
+        for field in ('summary', 'risk'):
+            require(isinstance(item.get(field), str) and item[field].strip(), path+'.'+field)
+        require(item.get('signal') in ('bullish','bearish','mixed','neutral','unknown'), path+'.signal')
+        require(item.get('confidence') in ('high','medium','low','unknown'), path+'.confidence')
+        require(item.get('change') is None or isinstance(item['change'], str), path+'.change')
+        levels = item.get('key_levels', {})
+        require(isinstance(levels,dict), path+'.key_levels')
+        for side, prices in levels.items():
+            require(side in ('support','resistance') and isinstance(prices,list) and
+                    all(type(p) in (int,float) and p>0 for p in prices), path+'.key_levels.'+side)
+
+
 def parse(raw):
     doc = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=unique_pairs)
     require(isinstance(doc, dict), '根节点应为对象')
-    require(doc.get('schema_version') in ('1.0','2.0'), 'schema_version 应为 1.0 或 2.0')
+    require(doc.get('schema_version') in ('1.0','2.0','2.1'), '仅支持 JSON 1.0、2.0、2.1')
     require(doc.get('asset') == 'BTC', 'asset 应为 BTC')
     key = doc.get('report_id')
     require(isinstance(key, str) and 0 < len(key) <= 128 and key.strip() == key and '/' not in key and key not in ('.','..'), 'report_id')
@@ -89,8 +112,10 @@ def parse(raw):
         require(isinstance(analysis.get(name), str) and analysis[name].strip(), 'analysis.' + name)
     obs = doc.get('observations')
     require(isinstance(obs, dict) and isinstance(obs.get('spot'), dict), 'observations.spot')
-    if doc['schema_version'] == '2.0':
+    if doc['schema_version'] in ('2.0','2.1'):
         validate_indicators(doc)
+    if doc['schema_version'] == '2.1':
+        validate_groups(doc)
     price = obs['spot'].get('price_usd')
     require(type(price) in (int, float) and 0 < price < 1e15, 'observations.spot.price_usd')
     for group, fields in {

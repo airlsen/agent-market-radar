@@ -47,3 +47,20 @@ class IndicatorTest(unittest.TestCase):
                         dict(data_refs={'USD':'spot.price_usd','错误':'spot.foo'}),dict(analysis='')]:
             with self.assertRaises(ValueError):
                 parse({**card,**invalid})
+
+    def test_group_analysis(self):
+        group = dict(signal='neutral',confidence='low',summary='观察',risk='缺数据')
+        card = dict(title='价格',status='available',signal='neutral',confidence='low',
+                    analysis='快照',risk='仅供复盘',data_refs={'USD':'spot.price_usd'})
+        doc = {**DOC, 'schema_version':'2.1','indicators':{'spot_price':card},
+               'group_analysis':{key:group.copy() for key in market.reports.GROUPS}}
+        def parse():
+            return market.reports.parse(json.dumps(doc).encode())[0]
+        self.assertEqual(parse(),doc)
+        for change in [dict(signal='other'),dict(risk=''),dict(key_levels={'support':[False]})]:
+            doc['group_analysis']['orderbook'] = {**group,**change}
+            with self.assertRaisesRegex(ValueError, 'group_analysis.orderbook'):
+                parse()
+        del doc['group_analysis']['orderbook']
+        with self.assertRaisesRegex(ValueError, 'group_analysis.orderbook'):
+            parse()

@@ -112,3 +112,22 @@ MIT License。交易所数据的使用与再分发遵守各数据源条款。
 data_refs 的路径从 observations 开始，用点分隔，数组下标从 0 起。原始数据只存一份。内置卡沿用原有字段和排版，扩展卡以路径对应的值显示数据，建议引用标量。change 可填写相对上一份报告的变化，无对照时为 null。signal 可用 bullish、bearish、neutral、mixed、unknown，confidence 可用 high、medium、low、unknown。status 可用 available、partial、missing。缺失时用空 data_refs、unknown 方向和置信度，说明缺失原因和风险。
 
 内置 ID 为 spot_price、price_change、oi、oi_change、funding、basis、flow_spot、flow_futures、depth_bid、depth_ask、imbalance、liquidations_long、liquidations_short、accounts、top_accounts、top_positions、taker_ratio_24h、spot_walls、wallet_events、heatmap。扩展指标使用独立的英文标识符，示例包括 support、resistance、spot_cvd、futures_cvd、wallet_positions。
+
+## JSON 2.1 分组研判
+
+2.1 继续使用 2.0 的 observations 和 indicators。顶层 group_analysis 包含八个对象，分别为 market_price、capital_flow、open_interest、funding_basis、long_short、orderbook、liquidation、whales。各组使用下列格式：
+
+```json
+{
+  "signal": "mixed",
+  "confidence": "medium",
+  "summary": "近端卖墙较大，整体买盘较厚。",
+  "risk": "挂单可能撤回。",
+  "change": null,
+  "key_levels": {"support": [44950], "resistance": [45110]}
+}
+```
+
+前四项必填，方向和置信度沿用 2.0 枚举。change 和 key_levels 可省略，价位为正数美元。缺少整组数据时使用 unknown，并说明缺失原因。价格卡优先显示 market_price 的价位，再取 orderbook 或原指标。合约挂单使用 observations.derivatives.walls_usd，格式与现货相同。现货和合约净主动成交分别读取 derivatives.net_taker_周期_usd 的 spot 和 futures。清算强度与真实爆仓金额分区显示。
+
+1.0、2.0 仍可导入，无需迁移数据库。分组页面仅显示有数据的模块，2.0 起可展开单项分析。顶部覆盖数按报告实际提交的 indicators 统计，部分采集计入覆盖并另行标明。旧报告没有分组研判时不会自动生成结论。
