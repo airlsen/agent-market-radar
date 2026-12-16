@@ -1,0 +1,526 @@
+{
+  "schema_version": "2.2",
+  "asset": "BTC",
+  "kind": "market_analysis",
+  "as_of": "2026-12-16T11:16:16+08:00",
+  "timezone": "Asia/Shanghai",
+  "provenance": "北京时间页面读取，非成交时间。Coinbase BTC/USD，CoinGlass英文页汇总未标更新时间，中文页冲突。",
+  "observations": {
+    "spot": {
+      "venue": "Coinbase",
+      "pair": "BTC-USD",
+      "url": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
+      "observed_at": "2026-12-16T11:16:16+08:00",
+      "price_usd": 44820.455
+    },
+    "derivatives": {
+      "venue": "CoinGlass",
+      "scope": "aggregate",
+      "observed_at": "2026-12-16T11:16:16+08:00",
+      "url": "https://www.coinglass.com/currencies/BTC/futures",
+      "reference_price_usd": 44817.4,
+      "oi_usd": 34530000000,
+      "oi_change_24h_pct": 0.67,
+      "price_change_pct": {
+        "24h": -0.82
+      },
+      "funding_rate_pct": 0.0036,
+      "funding_interval_hours": 8,
+      "funding_annualized_pct": 4,
+      "reported_total_24h_usd": 296250000,
+      "long_share_pct": 60
+    },
+    "historical_heatmap": {
+      "url": "https://github.com/airlsen/agent-market-radar/blob/feat/btc-report-import/docs/btc-reports/btc-20261216T025556Z-v22.json",
+      "unit": "displayed_intensity_M",
+      "at": "2026-12-16T10:54:00+08:00",
+      "upper": [
+        [
+          45446,
+          33.9
+        ],
+        [
+          45927,
+          40.6
+        ],
+        [
+          46127,
+          85.7
+        ],
+        [
+          46287,
+          42
+        ],
+        [
+          46567,
+          50.3
+        ]
+      ],
+      "lower": [
+        [
+          44125,
+          31.9
+        ],
+        [
+          43644,
+          77
+        ],
+        [
+          43444,
+          107.4
+        ],
+        [
+          43204,
+          42.3
+        ],
+        [
+          43044,
+          42.5
+        ]
+      ],
+      "upper_share_pct": 44,
+      "lower_share_pct": 56
+    }
+  },
+  "analysis": {
+    "summary": "44,800附近拉锯，未确认突破。",
+    "bias": "sideways",
+    "confidence": "low",
+    "invalidation": "现货净买并回踩守住44,800，或跌破44,500后反抽失败。",
+    "limitations": [
+      "无同步现货聚合盘口、主动成交、分价成交及新清算地图。",
+      "CoinGlass中英文报价不同步，聚合指标仅作参考。"
+    ],
+    "market_regime": {
+      "state": "关键位震荡",
+      "trend": "反弹待确认",
+      "support": "44,500附近待验证",
+      "demand": "缺成交",
+      "leverage": "美元持仓24小时略增",
+      "liquidation": "无新图",
+      "reversal": "观察45,000"
+    }
+  },
+  "group_analysis": {
+    "market_price": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "网页更新时刻不明，报价异步。",
+      "summary": "英文页24小时跌0.82%，44,800附近方向未确认。",
+      "key_levels": {
+        "support": [
+          44500,
+          44400
+        ],
+        "resistance": [
+          44800,
+          45000
+        ]
+      }
+    },
+    "capital_flow": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "summary": "未采集"
+    },
+    "open_interest": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "网页更新时刻不明，报价异步。",
+      "summary": "英文页聚合持仓345.3亿美元，24小时增0.67%。"
+    },
+    "funding_basis": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "网页更新时刻不明，报价异步。",
+      "summary": "聚合8小时费率0.0036%，缺历史分位。"
+    },
+    "long_short": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "summary": "未采集"
+    },
+    "orderbook": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "summary": "未采集"
+    },
+    "liquidation": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "summary": "未采集"
+    },
+    "whales": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "summary": "未采集"
+    },
+    "actual_liquidations": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "summary": "未采集"
+    },
+    "price_absorption": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "无分价数据，暂不判断吸收。",
+      "summary": "CoinGlass 足迹图未返回动态分档成交。"
+    }
+  },
+  "indicators": {
+    "spot_price": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "网页更新时刻不明，报价异步。",
+      "title": "现货参考价",
+      "status": "partial",
+      "analysis": "Coinbase 44,820.46，综合价44,774，突破未确认。",
+      "data_refs": {
+        "观测": "spot.price_usd"
+      }
+    },
+    "price_change": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "网页更新时刻不明，报价异步。",
+      "title": "价格涨跌幅",
+      "status": "partial",
+      "analysis": "英文页24小时跌0.82%，44,800附近方向未确认。",
+      "data_refs": {
+        "观测": "derivatives.price_change_pct"
+      }
+    },
+    "support": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "支撑观察",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "resistance": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "压力观察",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "flow_spot": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "现货净主动成交",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "flow_futures": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "合约净主动成交",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "oi": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "网页更新时刻不明，报价异步。",
+      "title": "合约持仓量 OI",
+      "status": "partial",
+      "analysis": "英文页聚合持仓345.3亿美元，24小时增0.67%。",
+      "data_refs": {
+        "观测": "derivatives.oi_usd"
+      }
+    },
+    "oi_change": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "持仓变化",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "funding": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "网页更新时刻不明，报价异步。",
+      "title": "资金费率",
+      "status": "partial",
+      "analysis": "聚合8小时费率0.0036%，缺历史分位。",
+      "data_refs": {
+        "观测": "derivatives.funding_rate_pct"
+      }
+    },
+    "basis": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "永续合约基差",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "accounts": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "账户多空比",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "top_accounts": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "大户账户多空比",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "top_positions": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "大户持仓多空比",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "taker_ratio_24h": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "主动买卖比",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "depth_bid": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "现货买盘深度",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "depth_ask": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "现货卖盘深度",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "imbalance": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "盘口失衡",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "spot_walls": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "现货大额挂单",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "heatmap": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "清算热力图",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "liquidations_long": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "多头实际爆仓",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "liquidations_short": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "空头实际爆仓",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "wallet_positions": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "巨鲸当前持仓",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "wallet_events": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "巨鲸地址事件",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "futures_walls": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "合约大额挂单",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "spot_trades": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "现货大额成交",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "spot_cvd": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "现货 CVD",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "futures_cvd": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "合约 CVD",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "oi_btc": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "BTC 数量持仓",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "funding_percentile": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "资金费率分位",
+      "status": "missing",
+      "analysis": "未取得本轮可核实的同口径数据。",
+      "data_refs": {}
+    },
+    "price_absorption": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "关键价位成交与吸收",
+      "status": "missing",
+      "analysis": "CoinGlass 足迹图未返回动态分档成交。",
+      "data_refs": {}
+    }
+  },
+  "forecasts": [
+    {
+      "horizon": "15m",
+      "base": "等待",
+      "bull": "15分钟收在44,800上方且买盘转强",
+      "bear": "回落44,500"
+    },
+    {
+      "horizon": "1h",
+      "base": "12:16复核，现货成交未确认前等待",
+      "bull": "回踩44,500后收回44,550，参考44,540–44,560，卖出观察44,800，44,400失效",
+      "bear": "已有现货跌破44,400反抽失败再评估对冲，重回44,550复核解除"
+    },
+    {
+      "horizon": "4h",
+      "base": "震荡",
+      "bull": "守住44,800看45,000",
+      "bear": "失守44,500看44,400"
+    },
+    {
+      "horizon": "24h",
+      "base": "等待突破",
+      "bull": "站稳45,000看45,446",
+      "bear": "跌破44,400关注44,125"
+    },
+    {
+      "horizon": "3-7d",
+      "base": "方向不明",
+      "bull": "站稳45,446关注46,127",
+      "bear": "失守44,000看43,644"
+    }
+  ],
+  "disclaimer": "市场状态评估，仅供研究，不构成投资建议。",
+  "report_id": "btc-20261216T031616Z-v22",
+  "data_quality": {
+    "missing": [
+      "support",
+      "resistance",
+      "flow_spot",
+      "flow_futures",
+      "oi_change",
+      "basis",
+      "accounts",
+      "top_accounts",
+      "top_positions",
+      "taker_ratio_24h",
+      "depth_bid",
+      "depth_ask",
+      "imbalance",
+      "spot_walls",
+      "heatmap",
+      "liquidations_long",
+      "liquidations_short",
+      "wallet_positions",
+      "wallet_events",
+      "futures_walls",
+      "spot_trades",
+      "spot_cvd",
+      "futures_cvd",
+      "oi_btc",
+      "funding_percentile",
+      "price_absorption"
+    ],
+    "partial": [
+      "spot_price",
+      "price_change",
+      "oi",
+      "funding"
+    ]
+  }
+}
