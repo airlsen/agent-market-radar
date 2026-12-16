@@ -1,0 +1,589 @@
+{
+  "schema_version": "2.2",
+  "asset": "BTC",
+  "kind": "market_analysis",
+  "as_of": "2026-12-16T10:55:56+08:00",
+  "timezone": "Asia/Shanghai",
+  "provenance": "CoinGlass BTC币种聚合清算热力图模型1、24小时，页面10:54北京时间；Binance BTCUSDT现货足迹图15m未收盘柱10:45-11:00，读取约10:55；OKX BTC-USDT现货API 10:48:09、BTC-USDT-SWAP OI 10:53:20及费率10:28:12。现货44,904.5美元以CoinGlass Binance页面为准；OKX USDT对USD近似估算。不同时间/交易所不作严格净额比较。",
+  "observations": {
+    "spot": {
+      "venue": "Binance",
+      "pair": "BTCUSDT",
+      "url": "https://www.coinglass.com/footprint/BTC",
+      "observed_at": "2026-12-16T10:55:00+08:00",
+      "price_usd": 44904.5,
+      "reference_note": "页面Last price，Binance Spot，美元计价。OKX BTC-USDT于10:48:09报44901.7 USDT，仅作交叉核验。"
+    },
+    "derivatives": {
+      "venue": "OKX BTC-USDT-SWAP",
+      "url": "https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP",
+      "observed_at": "2026-12-16T10:53:20+08:00",
+      "oi_usd": 1373564431.0453,
+      "funding_rate_pct": 0.00123595772789,
+      "funding_interval_hours": 8,
+      "funding_note": "费率接口10:28:12的current_period估计值，非10:55实时读数；上次结算0.0063806972%。"
+    },
+    "footprint": {
+      "venue": "Binance",
+      "pair": "BTCUSDT",
+      "market": "spot",
+      "unit": "USD",
+      "url": "https://www.coinglass.com/footprint/BTC",
+      "window": "15m",
+      "start": "2026-12-16T10:45:00+08:00",
+      "at": "2026-12-16T10:55:00+08:00",
+      "status": "forming",
+      "poc": 44900,
+      "reaction": "O 44840，H 44962.4，L 44804，读数C 44904.5；尚未收盘，短线从低点反弹。",
+      "levels": [
+        {
+          "price": 44900,
+          "sells": "1.24M",
+          "buys": "1.10M",
+          "reading": "主动净卖约140K；价格在该档附近，不能确认吸收。"
+        },
+        {
+          "price": 44840,
+          "sells": "284K",
+          "buys": "711K",
+          "reading": "主动净买约427K，低位反弹线索。"
+        },
+        {
+          "price": 44940,
+          "sells": "320K",
+          "buys": "424K",
+          "reading": "主动净买约104K，尚待收盘。"
+        }
+      ],
+      "summary": "未收盘柱买入4.86M、卖出4.43M、Delta +430K；回升但尚不能证明43.6k清算区不会触及，跌破44804削弱短线承接。",
+      "signal": "mixed",
+      "confidence": "low"
+    },
+    "heatmap": {
+      "url": "https://www.coinglass.com/zh/LiquidationHeatMap/BTC?mode=coin",
+      "window": "24h",
+      "model": "模型1，币种聚合",
+      "unit": "displayed_intensity_M",
+      "observed_at": "2026-12-16T10:54:00+08:00",
+      "snapshots": [
+        {
+          "at": "2026-12-16T10:54:00+08:00",
+          "upper": [
+            [
+              45446,
+              33.9
+            ],
+            [
+              45927,
+              40.6
+            ],
+            [
+              46127,
+              85.7
+            ],
+            [
+              46287,
+              42.0
+            ],
+            [
+              46567,
+              50.3
+            ]
+          ],
+          "lower": [
+            [
+              44125,
+              31.9
+            ],
+            [
+              43644,
+              77.0
+            ],
+            [
+              43444,
+              107.4
+            ],
+            [
+              43204,
+              42.3
+            ],
+            [
+              43044,
+              42.5
+            ]
+          ],
+          "upper_share_pct": 44,
+          "lower_share_pct": 56
+        }
+      ],
+      "coverage": "页面24小时窗口未清算估计总强度1.76B，现价下方994.3M、上方766.7M；显示的十档仅为关键价位节选。强度为模型展示值，不等于实际爆仓美元。"
+    },
+    "price_absorption": [
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-16T10:55:00+08:00",
+        "window": "15m",
+        "price": 44900,
+        "sell_usd": 1240000.0,
+        "buy_usd": 1100000.0,
+        "reaction": "未收盘 · O 44840，H 44962.4，L 44804，读数C 44904.5；尚未收盘，短线从低点反弹。",
+        "reading": "主动净卖约140K；价格在该档附近，不能确认吸收。"
+      },
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-16T10:55:00+08:00",
+        "window": "15m",
+        "price": 44840,
+        "sell_usd": 284000.0,
+        "buy_usd": 711000.0,
+        "reaction": "未收盘 · O 44840，H 44962.4，L 44804，读数C 44904.5；尚未收盘，短线从低点反弹。",
+        "reading": "主动净买约427K，低位反弹线索。"
+      },
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-16T10:55:00+08:00",
+        "window": "15m",
+        "price": 44940,
+        "sell_usd": 320000.0,
+        "buy_usd": 424000.0,
+        "reaction": "未收盘 · O 44840，H 44962.4，L 44804，读数C 44904.5；尚未收盘，短线从低点反弹。",
+        "reading": "主动净买约104K，尚待收盘。"
+      }
+    ]
+  },
+  "analysis": {
+    "summary": "短线从低点反弹，但24h清算模型下方堆积占56%，43,644/43,444为下探加速风险区；上方46,127是较强空单清算档。先等待现货15m收盘确认。",
+    "bias": "mixed",
+    "confidence": "low",
+    "invalidation": "若15m收盘跌破44,804并连续失守44,125，短线反弹假设失效；若稳站45,446并伴随现货主动买入持续，弱势判断需修正。",
+    "limitations": [
+      "清算模型价位是估计强度，不是实际挂单或必达目标；不同周期模型不可直接比较。",
+      "1周清算图需登录，本轮仅公开24h模型1；无法判断亮带是否连续新增或历史被扫除。",
+      "最新现货15m柱未收盘，盘口和同步的合约主动成交未核实；OI与费率来自OKX较早时点，降低方向置信度。",
+      "实际BTC多空爆仓额未核实；CoinGlass顶栏全市场爆仓额不能冒充BTC数据。"
+    ],
+    "market_regime": {
+      "state": "24h下方清算密集、短线反弹待确认",
+      "trend": "弱势中反弹",
+      "liquidation": "43,644/43,444下方多单清算；46,127上方空单清算"
+    }
+  },
+  "group_analysis": {
+    "market_price": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "需等待现货收盘与成交跟进。",
+      "summary": "Binance现货44,904.5；10:45柱从44,804反弹至44,904.5。44,125是下方近档；45,446是上方近档。"
+    },
+    "capital_flow": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "需等待现货收盘与成交跟进。",
+      "summary": "现货10:45未收盘柱主动买4.86M、卖4.43M，Delta +430K；单柱买盘略占优，不能代表资金净流入。"
+    },
+    "open_interest": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "单次OI无方向信息。",
+      "summary": "OKX BTC-USDT-SWAP 10:53:20持仓约13.74亿美元；缺同口径变化基线，不能判断新开多空。"
+    },
+    "funding_basis": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "费率时间落后于现货。",
+      "summary": "OKX 10:28:12的当期预计资金费率约+0.001236%/8h，轻微正值；当前基差未核验。"
+    },
+    "long_short": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "多空拥挤度无法确认。",
+      "summary": "缺BTC同平台账户与主动多空比；不以全市场顶栏替代。"
+    },
+    "orderbook": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺挂单深度和持续性。",
+      "summary": "本轮未取得同时刻真实订单簿，清算价位不能当作挂单墙。"
+    },
+    "liquidation": {
+      "signal": "bearish",
+      "confidence": "medium",
+      "risk": "仅模型强度，不能推断价格必然触及。",
+      "summary": "24h模型1聚合：下方994.3M占56%，上方766.7M占44%。下方43,444单档107.4M最强，43,644为77.0M；上方46,127为85.7M。"
+    },
+    "whales": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺地址或大单证据。",
+      "summary": "未核验可归属的大户地址/订单，不能推断巨鲸意图。"
+    },
+    "actual_liquidations": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "不可用全市场数代替BTC。",
+      "summary": "实际BTC爆仓多空未核实；模型存量与已爆仓分开。"
+    },
+    "price_absorption": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "单一交易所样本，分档金额有舍入，无法确定交易者身份。",
+      "summary": "未收盘 · 未收盘柱买入4.86M、卖出4.43M、Delta +430K；回升但尚不能证明43.6k清算区不会触及，跌破44804削弱短线承接。"
+    }
+  },
+  "indicators": {
+    "spot_price": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "短期变化可能很快。",
+      "title": "现货参考价",
+      "status": "available",
+      "analysis": "Binance现货足迹页面44,904.5美元。",
+      "data_refs": {
+        "USD": "spot.price_usd"
+      }
+    },
+    "price_change": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "价格涨跌幅",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "support": {
+      "signal": "bearish",
+      "confidence": "low",
+      "risk": "清算区跌破可能加速。",
+      "title": "支撑观察",
+      "status": "available",
+      "analysis": "模型近档44,125；更下方43,644、43,444为清算区，非传统技术支撑。",
+      "data_refs": {
+        "USD": "heatmap.snapshots.0.lower.0.0"
+      }
+    },
+    "resistance": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "短期变化可能很快。",
+      "title": "压力观察",
+      "status": "available",
+      "analysis": "模型上方45,446、46,127为空单清算区，非订单簿阻力。",
+      "data_refs": {
+        "USD": "heatmap.snapshots.0.upper.0.0"
+      }
+    },
+    "flow_spot": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "现货净主动成交",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "flow_futures": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "合约净主动成交",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "oi": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "不可和聚合OI混用。",
+      "title": "合约持仓量 OI",
+      "status": "available",
+      "analysis": "OKX单平台合约OI约13.74亿美元。",
+      "data_refs": {
+        "USD": "derivatives.oi_usd"
+      }
+    },
+    "oi_change": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "持仓变化",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "funding": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "各平台不同，未确认实时值。",
+      "title": "资金费率",
+      "status": "available",
+      "analysis": "OKX当期预计费率+0.001236%，较早时点。",
+      "data_refs": {
+        "pct": "derivatives.funding_rate_pct"
+      }
+    },
+    "basis": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "永续合约基差",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "accounts": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "账户多空比",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "top_accounts": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "大户账户多空比",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "top_positions": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "大户持仓多空比",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "taker_ratio_24h": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "主动买卖比",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "depth_bid": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "现货买盘深度",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "depth_ask": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "现货卖盘深度",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "imbalance": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "盘口失衡",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "spot_walls": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "现货大额挂单",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "heatmap": {
+      "signal": "bearish",
+      "confidence": "medium",
+      "risk": "强度非真实成交。",
+      "title": "清算热力图",
+      "status": "available",
+      "analysis": "24h币种聚合模型1下方56%，43,444单档107.4M；上方46,127单档85.7M。",
+      "data_refs": {
+        "lower": "heatmap.snapshots.0.lower.2.1",
+        "upper": "heatmap.snapshots.0.upper.2.1"
+      }
+    },
+    "liquidations_long": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "多头实际爆仓",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "liquidations_short": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "空头实际爆仓",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "wallet_positions": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "巨鲸当前持仓",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "wallet_events": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "巨鲸地址事件",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "futures_walls": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "合约大额挂单",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "spot_trades": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "尚未收盘。",
+      "title": "现货大额成交",
+      "status": "available",
+      "analysis": "Binance 15m未收盘柱主动买4.86M、卖4.43M。",
+      "data_refs": {
+        "price": "footprint.poc"
+      }
+    },
+    "spot_cvd": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "现货 CVD",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "futures_cvd": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "合约 CVD",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "oi_btc": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "BTC 数量持仓",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "funding_percentile": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "缺少可核实数据。",
+      "title": "资金费率分位",
+      "status": "missing",
+      "analysis": "本轮无同口径、可核验的当前读数；不参与方向判断。",
+      "data_refs": {}
+    },
+    "price_absorption": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "单一交易所样本，分档金额有舍入，无法确定交易者身份。",
+      "title": "关键价位成交与吸收",
+      "status": "partial",
+      "analysis": "未收盘 · 未收盘柱买入4.86M、卖出4.43M、Delta +430K；回升但尚不能证明43.6k清算区不会触及，跌破44804削弱短线承接。",
+      "data_refs": {
+        "分价成交": "price_absorption",
+        "来源": "footprint.url"
+      }
+    }
+  },
+  "forecasts": [
+    {
+      "horizon": "15m",
+      "base": "等待：15m收盘确认44,804以上且现货买盘持续；未确认不追价。",
+      "bull": "有效站上45,446且回踩守住、现货主动买入跟进，关注45,927至46,127；若无成交跟进取消。",
+      "bear": "跌破44,804并失守44,125，警惕43,644→43,444多单清算区；跌破后反抽不能收回则反弹假设失效。"
+    },
+    {
+      "horizon": "1h",
+      "base": "等待：15m收盘确认44,804以上且现货买盘持续；未确认不追价。",
+      "bull": "有效站上45,446且回踩守住、现货主动买入跟进，关注45,927至46,127；若无成交跟进取消。",
+      "bear": "跌破44,804并失守44,125，警惕43,644→43,444多单清算区；跌破后反抽不能收回则反弹假设失效。"
+    },
+    {
+      "horizon": "4h",
+      "base": "观察44,125与45,446之间能否形成持续成交；清算价位只作风险区。",
+      "bull": "有效站上45,446且回踩守住、现货主动买入跟进，关注45,927至46,127；若无成交跟进取消。",
+      "bear": "跌破44,804并失守44,125，警惕43,644→43,444多单清算区；跌破后反抽不能收回则反弹假设失效。"
+    },
+    {
+      "horizon": "24h",
+      "base": "观察44,125与45,446之间能否形成持续成交；清算价位只作风险区。",
+      "bull": "有效站上45,446且回踩守住、现货主动买入跟进，关注45,927至46,127；若无成交跟进取消。",
+      "bear": "跌破44,804并失守44,125，警惕43,644→43,444多单清算区；跌破后反抽不能收回则反弹假设失效。"
+    },
+    {
+      "horizon": "3-7d",
+      "base": "观察44,125与45,446之间能否形成持续成交；清算价位只作风险区。",
+      "bull": "有效站上45,446且回踩守住、现货主动买入跟进，关注45,927至46,127；若无成交跟进取消。",
+      "bear": "跌破44,804并失守44,125，警惕43,644→43,444多单清算区；跌破后反抽不能收回则反弹假设失效。"
+    }
+  ],
+  "disclaimer": "市场状态评估，仅供研究，不构成投资建议。",
+  "report_id": "btc-20261216T025556Z-v22",
+  "data_quality": {
+    "missing": [
+      "price_change",
+      "flow_spot",
+      "flow_futures",
+      "oi_change",
+      "basis",
+      "accounts",
+      "top_accounts",
+      "top_positions",
+      "taker_ratio_24h",
+      "depth_bid",
+      "depth_ask",
+      "imbalance",
+      "spot_walls",
+      "liquidations_long",
+      "liquidations_short",
+      "wallet_positions",
+      "wallet_events",
+      "futures_walls",
+      "spot_cvd",
+      "futures_cvd",
+      "oi_btc",
+      "funding_percentile"
+    ],
+    "partial": [
+      "price_absorption"
+    ]
+  }
+}
