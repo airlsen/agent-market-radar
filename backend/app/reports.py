@@ -16,7 +16,6 @@ CREATE TABLE IF NOT EXISTS analysis_reports (
     bias TEXT NOT NULL,
     document TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS reports_day ON analysis_reports(date(as_of,'+8 hours'));
 CREATE INDEX IF NOT EXISTS reports_time ON analysis_reports(as_of DESC, saved_at DESC);
 """
 
@@ -205,20 +204,12 @@ def routes(connection):
     async def save(request: Request):
         return await read(request, True)
 
-    @api.get('/days')
-    def days(before: str = '', limit: int = 30):
-        with closing(connection()) as db:
-            return [dict(r) for r in db.execute("""SELECT date(as_of,'+8 hours') AS day, COUNT(*) AS count
-                FROM analysis_reports WHERE (?='' OR date(as_of,'+8 hours')<?)
-                GROUP BY day ORDER BY day DESC LIMIT ?""", (before,before,max(1,min(limit,60))))]
-
     @api.get('')
-    def history(date: str = ''):
+    def history():
         with closing(connection()) as db:
             return [dict(r) for r in db.execute("""SELECT report_id,as_of,saved_at,price_usd,bias,
                 json_extract(document, '$.schema_version') AS schema_version
-                FROM analysis_reports WHERE (?='' OR date(as_of,'+8 hours')=?)
-                ORDER BY as_of DESC,saved_at DESC LIMIT 2000""",(date,date))]
+                FROM analysis_reports ORDER BY as_of DESC,saved_at DESC""")]
 
     @api.post('/sync')
     def sync_reports():
@@ -234,4 +225,3 @@ def routes(connection):
             return json.loads(row[0])
 
     return api
-
