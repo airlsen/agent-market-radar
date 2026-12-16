@@ -1,0 +1,1199 @@
+{
+  "schema_version": "2.2",
+  "asset": "BTC",
+  "kind": "market_analysis",
+  "as_of": "2026-12-16T10:16:59+08:00",
+  "timezone": "Asia/Shanghai",
+  "provenance": "最新Binance公开API快照10:15:06–10:15:13北京时间，现货参考44,662.08；随后CoinGlass足迹读数44,617.7，时间不同不混为同一成交。API周期计算截止10:15闭合5m柱。足迹10:15柱开盘44,614.4与API边界一致，按北京时间对齐。USDT按1:1估算USD，未核验汇率。刷新失败的历史OI、账户比、费率历史留缺，不沿用09:49数值。",
+  "observations": {
+    "spot": {
+      "url": "https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT",
+      "observed_at": "2026-12-16T10:15:13+08:00",
+      "venue": "Binance",
+      "pair": "BTCUSDT",
+      "price_usd": 44662.08,
+      "high_24h_usd": 46185.45,
+      "low_24h_usd": 43675.0,
+      "rolling_24h_change_pct": -1.907,
+      "depth_1pct_usd": {
+        "bid": 11798454.2517565,
+        "ask": 10753378.005004
+      },
+      "imbalance_pct": 4.634107929031849,
+      "depth_url": "https://api.binance.com/api/v3/depth?symbol=BTCUSDT&limit=5000",
+      "depth_coverage": "5000档覆盖±1%，单次观测。"
+    },
+    "derivatives": {
+      "url": "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
+      "observed_at": "2026-12-16T10:15:12+08:00",
+      "venue": "Binance USD-M BTCUSDT",
+      "reference_price_usd": 44622.5,
+      "funding_rate_pct": 0.007365999999999999,
+      "funding_interval_hours": 8,
+      "exchanges": {
+        "Binance": {
+          "top_accounts": 2.7807,
+          "perp_basis_pct": -0.030941371774861892,
+          "taker_ratio_24h": 1.015343346327862
+        }
+      },
+      "funding_semantics": "premiumIndex当前lastFundingRate字段；不保证下一期结算收益。",
+      "basis_method": "标记价/指数价-1，非可成交价差。",
+      "flow_window_end": "2026-12-16T10:15:00+08:00",
+      "price_change_pct": {
+        "5m": -0.12393163254181827,
+        "15m": -0.006230779557925281,
+        "30m": 0.2591512504407367,
+        "1h": 0.29115491073263833,
+        "4h": -1.2911193617238248,
+        "24h": -1.9893892794376145
+      },
+      "net_taker_5m_usd": {
+        "spot": -492662.32,
+        "futures": -7145497.24
+      },
+      "net_taker_15m_usd": {
+        "spot": -4427228.28,
+        "futures": -2107369.97
+      },
+      "net_taker_30m_usd": {
+        "spot": -4302383.19,
+        "futures": 4622584.06
+      },
+      "net_taker_1h_usd": {
+        "spot": -2479046.17,
+        "futures": 26904955.95
+      },
+      "net_taker_4h_usd": {
+        "spot": 7052016.17,
+        "futures": -10055813.47
+      },
+      "net_taker_24h_usd": {
+        "spot": 15224167.89,
+        "futures": 134868418.72
+      }
+    },
+    "sources": {
+      "spot": {
+        "url": "https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT",
+        "observed_at": "2026-12-16T02:15:13.599094+00:00",
+        "error": null
+      },
+      "depth": {
+        "url": "https://api.binance.com/api/v3/depth?symbol=BTCUSDT&limit=5000",
+        "observed_at": "2026-12-16T02:15:14.270874+00:00",
+        "error": null
+      },
+      "spot_klines": {
+        "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=301",
+        "observed_at": "2026-12-16T02:15:13.763678+00:00",
+        "error": null
+      },
+      "futures_klines": {
+        "url": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=5m&limit=301",
+        "observed_at": "2026-12-16T02:15:12.728674+00:00",
+        "error": null
+      },
+      "premium": {
+        "url": "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
+        "observed_at": "2026-12-16T02:15:12.574153+00:00",
+        "error": null
+      },
+      "oi": {
+        "url": "https://fapi.binance.com/fapi/v1/openInterest?symbol=BTCUSDT",
+        "observed_at": "2026-12-16T02:15:12.573575+00:00",
+        "error": null
+      },
+      "oi_hist": {
+        "url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=5m&limit=301",
+        "observed_at": null,
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "accounts": {
+        "url": "https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=5m&limit=1",
+        "observed_at": null,
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "top_accounts": {
+        "url": "https://fapi.binance.com/futures/data/topLongShortAccountRatio?symbol=BTCUSDT&period=5m&limit=1",
+        "observed_at": "2026-12-16T02:15:16.078810+00:00",
+        "error": null
+      },
+      "top_positions": {
+        "url": "https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=BTCUSDT&period=5m&limit=1",
+        "observed_at": null,
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "funding": {
+        "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=100",
+        "observed_at": null,
+        "error": "HTTP Error 403: Forbidden"
+      }
+    },
+    "oi_by_exchange": [
+      {
+        "venue": "Binance USD-M BTCUSDT",
+        "at": "2026-12-16T10:15:06+08:00",
+        "oi_btc": 110281.244,
+        "oi_usd": 4921024810.39,
+        "method": "币量OI乘约6秒后标记价格的名义金额估算，非接口原生美元OI。"
+      }
+    ],
+    "cvd_series": [
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T06:20:00+08:00",
+        "interval_min": 5,
+        "price": 45245.43,
+        "spot_buy": 581135.0935477,
+        "spot_sell": 369466.9076722,
+        "futures_buy": 10363260.3806,
+        "futures_sell": 5066382.401000001
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T06:25:00+08:00",
+        "interval_min": 5,
+        "price": 45364.7,
+        "spot_buy": 1372981.2809915,
+        "spot_sell": 567590.1445011001,
+        "futures_buy": 16555030.1528,
+        "futures_sell": 7752830.046200002
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T06:30:00+08:00",
+        "interval_min": 5,
+        "price": 45313.82,
+        "spot_buy": 601797.278679,
+        "spot_sell": 1803064.0211578,
+        "futures_buy": 6986376.1427,
+        "futures_sell": 7882614.6379
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T06:35:00+08:00",
+        "interval_min": 5,
+        "price": 45034.37,
+        "spot_buy": 1303155.4178427,
+        "spot_sell": 2915887.1237838,
+        "futures_buy": 19423155.9772,
+        "futures_sell": 35484830.324
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T06:40:00+08:00",
+        "interval_min": 5,
+        "price": 45013.96,
+        "spot_buy": 2925170.3192481,
+        "spot_sell": 2831020.6700374,
+        "futures_buy": 21053412.8704,
+        "futures_sell": 26747404.807600003
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T06:45:00+08:00",
+        "interval_min": 5,
+        "price": 44974.21,
+        "spot_buy": 2275882.3885394,
+        "spot_sell": 1646447.9305726,
+        "futures_buy": 13366275.4328,
+        "futures_sell": 17403439.029600002
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T06:50:00+08:00",
+        "interval_min": 5,
+        "price": 45003.8,
+        "spot_buy": 3780646.7087862,
+        "spot_sell": 1779522.3661433002,
+        "futures_buy": 18895790.7949,
+        "futures_sell": 22598392.648500003
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T06:55:00+08:00",
+        "interval_min": 5,
+        "price": 45060.2,
+        "spot_buy": 561601.5584846,
+        "spot_sell": 1609976.1150103002,
+        "futures_buy": 7983045.8378,
+        "futures_sell": 6402111.3148
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:00:00+08:00",
+        "interval_min": 5,
+        "price": 45075.06,
+        "spot_buy": 1095844.4096045,
+        "spot_sell": 721750.8090657,
+        "futures_buy": 6799909.8765,
+        "futures_sell": 6571395.955099999
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:05:00+08:00",
+        "interval_min": 5,
+        "price": 44934.65,
+        "spot_buy": 1006656.2831174,
+        "spot_sell": 1138712.2099602,
+        "futures_buy": 13515322.7086,
+        "futures_sell": 20489993.0831
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:10:00+08:00",
+        "interval_min": 5,
+        "price": 44956.04,
+        "spot_buy": 1732310.1987657,
+        "spot_sell": 401167.38941459986,
+        "futures_buy": 14764365.5178,
+        "futures_sell": 10437632.671
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:15:00+08:00",
+        "interval_min": 5,
+        "price": 44765.66,
+        "spot_buy": 2145289.7483012,
+        "spot_sell": 2878066.7422307995,
+        "futures_buy": 30384825.4447,
+        "futures_sell": 46657171.235599995
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:20:00+08:00",
+        "interval_min": 5,
+        "price": 44395.11,
+        "spot_buy": 7214576.2095262,
+        "spot_sell": 13978182.1270255,
+        "futures_buy": 74536215.3376,
+        "futures_sell": 152265449.7098
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:25:00+08:00",
+        "interval_min": 5,
+        "price": 44449.98,
+        "spot_buy": 3934138.9192872,
+        "spot_sell": 2378031.9498546002,
+        "futures_buy": 58191130.8538,
+        "futures_sell": 40717719.1997
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:30:00+08:00",
+        "interval_min": 5,
+        "price": 44420.47,
+        "spot_buy": 2561041.6013347,
+        "spot_sell": 2949067.2425997,
+        "futures_buy": 27044337.1186,
+        "futures_sell": 28327880.1692
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:35:00+08:00",
+        "interval_min": 5,
+        "price": 44296.0,
+        "spot_buy": 3584382.1939591,
+        "spot_sell": 4244496.8933772,
+        "futures_buy": 68727919.7998,
+        "futures_sell": 60627745.90710001
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:40:00+08:00",
+        "interval_min": 5,
+        "price": 44277.93,
+        "spot_buy": 3557337.7238657,
+        "spot_sell": 3484281.4005009,
+        "futures_buy": 28497145.6382,
+        "futures_sell": 21459627.5476
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:45:00+08:00",
+        "interval_min": 5,
+        "price": 44448.56,
+        "spot_buy": 3479002.9324113,
+        "spot_sell": 1299016.5040723998,
+        "futures_buy": 31697378.4665,
+        "futures_sell": 14036546.074299999
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:50:00+08:00",
+        "interval_min": 5,
+        "price": 44229.78,
+        "spot_buy": 2557291.8352418,
+        "spot_sell": 3338565.3496418996,
+        "futures_buy": 16034623.8789,
+        "futures_sell": 26945441.4261
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T07:55:00+08:00",
+        "interval_min": 5,
+        "price": 44323.99,
+        "spot_buy": 2238040.5138606,
+        "spot_sell": 2419639.5602607997,
+        "futures_buy": 30830850.7565,
+        "futures_sell": 29774971.052200004
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:00:00+08:00",
+        "interval_min": 5,
+        "price": 44306.35,
+        "spot_buy": 2161625.3341255,
+        "spot_sell": 1049432.9637036999,
+        "futures_buy": 13640913.4704,
+        "futures_sell": 10985950.030199999
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:05:00+08:00",
+        "interval_min": 5,
+        "price": 44426.58,
+        "spot_buy": 2682393.0284667,
+        "spot_sell": 2415513.9539413,
+        "futures_buy": 30568800.9214,
+        "futures_sell": 20670513.7559
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:10:00+08:00",
+        "interval_min": 5,
+        "price": 44203.64,
+        "spot_buy": 2260243.1062595,
+        "spot_sell": 2997642.5415211995,
+        "futures_buy": 13719838.5156,
+        "futures_sell": 21471614.181399997
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:15:00+08:00",
+        "interval_min": 5,
+        "price": 44157.63,
+        "spot_buy": 3805508.7149173,
+        "spot_sell": 2864521.4255864,
+        "futures_buy": 18303446.0281,
+        "futures_sell": 23008440.3855
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:20:00+08:00",
+        "interval_min": 5,
+        "price": 44271.76,
+        "spot_buy": 3107745.3567302,
+        "spot_sell": 1456688.4706083,
+        "futures_buy": 17934600.8675,
+        "futures_sell": 11581505.8605
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:25:00+08:00",
+        "interval_min": 5,
+        "price": 44409.39,
+        "spot_buy": 2110614.5392186,
+        "spot_sell": 1147864.3103879,
+        "futures_buy": 15823326.2141,
+        "futures_sell": 9415376.342500001
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:30:00+08:00",
+        "interval_min": 5,
+        "price": 44511.61,
+        "spot_buy": 2876972.4820218,
+        "spot_sell": 1782376.9846073003,
+        "futures_buy": 24558595.9437,
+        "futures_sell": 17703962.8261
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:35:00+08:00",
+        "interval_min": 5,
+        "price": 44665.1,
+        "spot_buy": 6250732.5964367,
+        "spot_sell": 2346285.4812914003,
+        "futures_buy": 54911808.6244,
+        "futures_sell": 31008279.150500007
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:40:00+08:00",
+        "interval_min": 5,
+        "price": 44596.06,
+        "spot_buy": 3549094.5581852,
+        "spot_sell": 2202544.3898369996,
+        "futures_buy": 22213353.1268,
+        "futures_sell": 19366267.357699998
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:45:00+08:00",
+        "interval_min": 5,
+        "price": 44625.52,
+        "spot_buy": 3899274.7245803,
+        "spot_sell": 1546574.8340389999,
+        "futures_buy": 11108472.7112,
+        "futures_sell": 18258882.8407
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:50:00+08:00",
+        "interval_min": 5,
+        "price": 44515.77,
+        "spot_buy": 2302403.7383304,
+        "spot_sell": 1797430.5923910001,
+        "futures_buy": 15518307.9881,
+        "futures_sell": 26059606.942599997
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T08:55:00+08:00",
+        "interval_min": 5,
+        "price": 44453.12,
+        "spot_buy": 3125996.9708685,
+        "spot_sell": 2322844.9435767997,
+        "futures_buy": 36666727.6831,
+        "futures_sell": 38657835.651099995
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:00:00+08:00",
+        "interval_min": 5,
+        "price": 44472.42,
+        "spot_buy": 2651116.3028013,
+        "spot_sell": 2742280.6403133003,
+        "futures_buy": 12668945.4144,
+        "futures_sell": 12538120.1772
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:05:00+08:00",
+        "interval_min": 5,
+        "price": 44492.89,
+        "spot_buy": 2314228.0974416,
+        "spot_sell": 2127132.3221201994,
+        "futures_buy": 17686482.6577,
+        "futures_sell": 12473724.465200003
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:10:00+08:00",
+        "interval_min": 5,
+        "price": 44406.36,
+        "spot_buy": 1448106.5939886,
+        "spot_sell": 2365612.1186720002,
+        "futures_buy": 14087881.7383,
+        "futures_sell": 19054120.6342
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:15:00+08:00",
+        "interval_min": 5,
+        "price": 44484.92,
+        "spot_buy": 1879344.4744142,
+        "spot_sell": 1483921.4647336998,
+        "futures_buy": 15528202.2146,
+        "futures_sell": 7647066.684299998
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:20:00+08:00",
+        "interval_min": 5,
+        "price": 44492.92,
+        "spot_buy": 1618968.279863,
+        "spot_sell": 976952.0818753,
+        "futures_buy": 11436926.6365,
+        "futures_sell": 8339414.6075
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:25:00+08:00",
+        "interval_min": 5,
+        "price": 44552.6,
+        "spot_buy": 6274810.8325509,
+        "spot_sell": 5277541.4459558,
+        "futures_buy": 99093060.4718,
+        "futures_sell": 76361949.1501
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:30:00+08:00",
+        "interval_min": 5,
+        "price": 44585.88,
+        "spot_buy": 2889765.1434023,
+        "spot_sell": 1640824.1688328004,
+        "futures_buy": 16254034.7857,
+        "futures_sell": 14369046.8581
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:35:00+08:00",
+        "interval_min": 5,
+        "price": 44594.97,
+        "spot_buy": 2052451.951134,
+        "spot_sell": 2626502.8927774997,
+        "futures_buy": 16916642.4948,
+        "futures_sell": 22078717.4693
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:40:00+08:00",
+        "interval_min": 5,
+        "price": 44588.32,
+        "spot_buy": 1608552.1576721,
+        "spot_sell": 1866745.4133352998,
+        "futures_buy": 13849604.2431,
+        "futures_sell": 10929487.6524
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:45:00+08:00",
+        "interval_min": 5,
+        "price": 44499.1,
+        "spot_buy": 915813.8569661,
+        "spot_sell": 1148459.1946140998,
+        "futures_buy": 12710562.623,
+        "futures_sell": 15899843.627
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:50:00+08:00",
+        "interval_min": 5,
+        "price": 44521.89,
+        "spot_buy": 1172979.3922112,
+        "spot_sell": 1124897.8832678,
+        "futures_buy": 9142065.0872,
+        "futures_sell": 10524710.943999998
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T09:55:00+08:00",
+        "interval_min": 5,
+        "price": 44602.53,
+        "spot_buy": 981543.0165172,
+        "spot_sell": 1219219.1829948002,
+        "futures_buy": 19513389.8527,
+        "futures_sell": 10099438.2218
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T10:00:00+08:00",
+        "interval_min": 5,
+        "price": 44617.22,
+        "spot_buy": 826483.6976062,
+        "spot_sell": 512043.95820819994,
+        "futures_buy": 13227778.3235,
+        "futures_sell": 14529130.067499999
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T10:05:00+08:00",
+        "interval_min": 5,
+        "price": 44733.79,
+        "spot_buy": 2560287.2171102,
+        "spot_sell": 1181464.1986967,
+        "futures_buy": 37665567.3605,
+        "futures_sell": 23667718.2332
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T10:10:00+08:00",
+        "interval_min": 5,
+        "price": 44669.8,
+        "spot_buy": 1406162.3248286,
+        "spot_sell": 6719551.2966068,
+        "futures_buy": 11251423.9246,
+        "futures_sell": 20211145.7826
+      },
+      {
+        "venue": "Binance BTCUSDT spot + USD-M perpetual",
+        "at": "2026-12-16T10:15:00+08:00",
+        "interval_min": 5,
+        "price": 44614.43,
+        "spot_buy": 1027974.6662522,
+        "spot_sell": 1520636.9879652,
+        "futures_buy": 10591964.6291,
+        "futures_sell": 17737461.8719
+      }
+    ],
+    "price_structure": {
+      "at": "2026-12-16T10:15:00+08:00",
+      "venue": "Binance spot BTCUSDT",
+      "high_1h": 44799.15,
+      "low_1h": 44415.6,
+      "last_5m_low": 44555.77,
+      "low_recent_session": 44127.26
+    },
+    "footprint": {
+      "venue": "Binance",
+      "market": "spot",
+      "pair": "BTCUSDT",
+      "unit": "USD",
+      "window": "15m",
+      "start": "2026-12-16T10:15:00+08:00",
+      "at": "2026-12-16T10:16:59+08:00",
+      "status": "forming",
+      "poc": 44620,
+      "value_area": [
+        44620,
+        44640
+      ],
+      "open": 44614.4,
+      "high": 44662.1,
+      "low": 44614.4,
+      "last": 44617.7,
+      "buy_usd": 57600,
+      "sell_usd": 226000,
+      "url": "https://www.coinglass.com/footprint/BTC",
+      "summary": "当前柱主动卖出占优，44,620成交最密集；价格靠近低点，尚不能确认买方吸收。",
+      "reaction": "高44,662.1回落至44,617.7，接近44,614.4低点；10:30北京收盘前待确认，跌破低点削弱承接解释。",
+      "signal": "mixed",
+      "confidence": "low",
+      "levels": [
+        {
+          "price": 44660,
+          "sells": "16.1K",
+          "buys": "131",
+          "reading": "净卖15,969"
+        },
+        {
+          "price": 44640,
+          "sells": "45.0K",
+          "buys": "14.9K",
+          "reading": "净卖30,100"
+        },
+        {
+          "price": 44620,
+          "sells": "165K",
+          "buys": "41.9K",
+          "reading": "POC；净卖123,100"
+        }
+      ],
+      "historical_signals": [
+        {
+          "at": "2026-12-16T10:04:00+08:00",
+          "bar_type": "Range 200",
+          "type": "buyer exhaustion",
+          "price": 44799.2,
+          "reading": "历史区间柱买方衰竭，不是当前15m吸收。"
+        },
+        {
+          "at": "2026-12-16T07:42:00+08:00",
+          "bar_type": "Range 200",
+          "type": "sell absorption",
+          "price": 44457.8,
+          "buy_usd": 1580000,
+          "reading": "历史高位买入后收近低点，不代表当前吸收。"
+        }
+      ]
+    },
+    "price_absorption": [
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-16T10:16:59+08:00",
+        "window": "15m",
+        "price": 44660,
+        "sell_usd": 16100.0,
+        "buy_usd": 131.0,
+        "reaction": "未收盘 · 高44,662.1回落至44,617.7，接近44,614.4低点；10:30北京收盘前待确认，跌破低点削弱承接解释。",
+        "reading": "净卖15,969"
+      },
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-16T10:16:59+08:00",
+        "window": "15m",
+        "price": 44640,
+        "sell_usd": 45000.0,
+        "buy_usd": 14900.0,
+        "reaction": "未收盘 · 高44,662.1回落至44,617.7，接近44,614.4低点；10:30北京收盘前待确认，跌破低点削弱承接解释。",
+        "reading": "净卖30,100"
+      },
+      {
+        "venue": "Binance",
+        "market": "spot",
+        "at": "2026-12-16T10:16:59+08:00",
+        "window": "15m",
+        "price": 44620,
+        "sell_usd": 165000.0,
+        "buy_usd": 41900.0,
+        "reaction": "未收盘 · 高44,662.1回落至44,617.7，接近44,614.4低点；10:30北京收盘前待确认，跌破低点削弱承接解释。",
+        "reading": "POC；净卖123,100"
+      }
+    ]
+  },
+  "analysis": {
+    "summary": "反弹至44,799附近遇阻，1h合约净买而现货净卖；短线修复缺乏现货追随，首选等待44,500–44,550回踩确认。",
+    "bias": "mixed",
+    "confidence": "low",
+    "invalidation": "若15m站稳44,800且现货持续净买，遇阻判断失效；若跌破44,400且反抽失败，修复情景失效。方案11:15北京到期，每15分钟复核；跳价越过入场区、目标先到或信号反转取消。",
+    "limitations": [
+      "Binance单平台数据，不代表全市场。",
+      "足迹未收盘；API报价与随后页面报价有时间差；页面24h涨跌与API口径不一致，采用API滚动涨跌。",
+      "刷新历史OI、账户多空比、大户持仓比、费率历史返回HTTP403；不沿用旧值。",
+      "清算热力图加载时浏览器环境重置，本轮没有新图价位；09:49聚合清算及流量不作为10:15新快照。",
+      "无逐笔大单、持续挂单变化与巨鲸事件。"
+    ],
+    "market_regime": {
+      "state": "反弹遇阻",
+      "trend": "1h修复、4h仍弱",
+      "demand": "1h现货净卖、永续净买",
+      "leverage": "当前币量OI可得，缺同步历史变化",
+      "support": "44,500–44,550候选回踩区，其次44,400及44,127",
+      "reversal": "需44,800突破并现货买盘确认"
+    }
+  },
+  "group_analysis": {
+    "market_price": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "随后足迹价44,617.7，报价有时间差。",
+      "summary": "现货API44,662.08，24h跌1.907%；已闭合1h涨0.291%，4h跌1.291%。",
+      "key_levels": {
+        "support": [
+          44555.77,
+          44415.6,
+          44127.26,
+          43675
+        ],
+        "resistance": [
+          44799.15,
+          45000
+        ]
+      }
+    },
+    "capital_flow": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "合约驱动反弹未获得现货同步支持；主动成交不等于资金转账。",
+      "summary": "15m现货净卖442.72万、永续净卖210.74万；1h现货净卖247.90万、永续净买2690.50万。"
+    },
+    "open_interest": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "历史接口403，不能判断最新1h/24h增减。",
+      "summary": "币安USD-M BTCUSDT OI 110,281.244 BTC。"
+    },
+    "funding_basis": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "缺本次历史结算核验；不是无风险套利回报。",
+      "summary": "当前费率字段+0.007366%，标记价对指数贴水约0.03094%。"
+    },
+    "long_short": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "账户比不代表资金规模；普通账户及大户持仓比未刷新。",
+      "summary": "币安大户账户多空比2.7807，时间10:10北京。"
+    },
+    "orderbook": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "轻微买盘优势仅瞬时挂单，可能撤销。",
+      "summary": "币安±1%买盘11.80M、卖盘10.75M，失衡4.63%。"
+    },
+    "liquidation": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "summary": "热力图未取得可核验的新价位。"
+    },
+    "whales": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "summary": "未取得本轮巨鲸持仓及事件。"
+    },
+    "actual_liquidations": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "summary": "本轮未刷新BTC聚合实际清算，不将09:49旧值当作当前。"
+    },
+    "price_absorption": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "单一交易所样本，分档金额有舍入，无法确定交易者身份。",
+      "summary": "未收盘 · 当前柱主动卖出占优，44,620成交最密集；价格靠近低点，尚不能确认买方吸收。"
+    }
+  },
+  "indicators": {
+    "spot_price": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "随后足迹价44,617.7，报价有时间差。",
+      "title": "现货参考价",
+      "status": "available",
+      "analysis": "现货API44,662.08，24h跌1.907%；已闭合1h涨0.291%，4h跌1.291%。",
+      "data_refs": {
+        "观测": "spot.price_usd"
+      }
+    },
+    "price_change": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "随后足迹价44,617.7，报价有时间差。",
+      "title": "价格涨跌幅",
+      "status": "available",
+      "analysis": "现货API44,662.08，24h跌1.907%；已闭合1h涨0.291%，4h跌1.291%。",
+      "data_refs": {
+        "观测": "derivatives.price_change_pct"
+      }
+    },
+    "support": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "随后足迹价44,617.7，报价有时间差。",
+      "title": "支撑观察",
+      "status": "partial",
+      "analysis": "现货API44,662.08，24h跌1.907%；已闭合1h涨0.291%，4h跌1.291%。",
+      "data_refs": {
+        "观测": "price_structure"
+      }
+    },
+    "resistance": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "随后足迹价44,617.7，报价有时间差。",
+      "title": "压力观察",
+      "status": "partial",
+      "analysis": "现货API44,662.08，24h跌1.907%；已闭合1h涨0.291%，4h跌1.291%。",
+      "data_refs": {
+        "观测": "price_structure"
+      }
+    },
+    "flow_spot": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "合约驱动反弹未获得现货同步支持；主动成交不等于资金转账。",
+      "title": "现货净主动成交",
+      "status": "available",
+      "analysis": "15m现货净卖442.72万、永续净卖210.74万；1h现货净卖247.90万、永续净买2690.50万。",
+      "data_refs": {
+        "15m": "derivatives.net_taker_15m_usd.spot",
+        "1h": "derivatives.net_taker_1h_usd.spot",
+        "4h": "derivatives.net_taker_4h_usd.spot",
+        "24h": "derivatives.net_taker_24h_usd.spot"
+      }
+    },
+    "flow_futures": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "合约驱动反弹未获得现货同步支持；主动成交不等于资金转账。",
+      "title": "合约净主动成交",
+      "status": "available",
+      "analysis": "15m现货净卖442.72万、永续净卖210.74万；1h现货净卖247.90万、永续净买2690.50万。",
+      "data_refs": {
+        "15m": "derivatives.net_taker_15m_usd.futures",
+        "1h": "derivatives.net_taker_1h_usd.futures",
+        "4h": "derivatives.net_taker_4h_usd.futures",
+        "24h": "derivatives.net_taker_24h_usd.futures"
+      }
+    },
+    "oi": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "历史接口403，不能判断最新1h/24h增减。",
+      "title": "合约持仓量 OI",
+      "status": "partial",
+      "analysis": "币安USD-M BTCUSDT OI 110,281.244 BTC。",
+      "data_refs": {
+        "观测": "oi_by_exchange"
+      }
+    },
+    "oi_change": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "持仓变化",
+      "status": "missing",
+      "analysis": "刷新对应历史或比率API返回HTTP403，本轮缺失。",
+      "data_refs": {}
+    },
+    "funding": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "缺本次历史结算核验；不是无风险套利回报。",
+      "title": "资金费率",
+      "status": "partial",
+      "analysis": "当前费率字段+0.007366%，标记价对指数贴水约0.03094%。",
+      "data_refs": {
+        "观测": "derivatives.funding_rate_pct"
+      }
+    },
+    "basis": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "缺本次历史结算核验；不是无风险套利回报。",
+      "title": "永续合约基差",
+      "status": "partial",
+      "analysis": "当前费率字段+0.007366%，标记价对指数贴水约0.03094%。",
+      "data_refs": {
+        "观测": "derivatives.exchanges.Binance.perp_basis_pct"
+      }
+    },
+    "accounts": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "账户多空比",
+      "status": "missing",
+      "analysis": "刷新对应历史或比率API返回HTTP403，本轮缺失。",
+      "data_refs": {}
+    },
+    "top_accounts": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "账户比不代表资金规模；普通账户及大户持仓比未刷新。",
+      "title": "大户账户多空比",
+      "status": "available",
+      "analysis": "币安大户账户多空比2.7807，时间10:10北京。",
+      "data_refs": {
+        "观测": "derivatives.exchanges.Binance.top_accounts"
+      }
+    },
+    "top_positions": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "大户持仓多空比",
+      "status": "missing",
+      "analysis": "刷新对应历史或比率API返回HTTP403，本轮缺失。",
+      "data_refs": {}
+    },
+    "taker_ratio_24h": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "合约驱动反弹未获得现货同步支持；主动成交不等于资金转账。",
+      "title": "主动买卖比",
+      "status": "available",
+      "analysis": "币安永续过去24h已闭合5m主动买额/卖额，非跨平台。",
+      "data_refs": {
+        "观测": "derivatives.exchanges.Binance.taker_ratio_24h"
+      }
+    },
+    "depth_bid": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "轻微买盘优势仅瞬时挂单，可能撤销。",
+      "title": "现货买盘深度",
+      "status": "available",
+      "analysis": "币安±1%买盘11.80M、卖盘10.75M，失衡4.63%。",
+      "data_refs": {
+        "观测": "spot.depth_1pct_usd.bid"
+      }
+    },
+    "depth_ask": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "轻微买盘优势仅瞬时挂单，可能撤销。",
+      "title": "现货卖盘深度",
+      "status": "available",
+      "analysis": "币安±1%买盘11.80M、卖盘10.75M，失衡4.63%。",
+      "data_refs": {
+        "观测": "spot.depth_1pct_usd.ask"
+      }
+    },
+    "imbalance": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "轻微买盘优势仅瞬时挂单，可能撤销。",
+      "title": "盘口失衡",
+      "status": "available",
+      "analysis": "币安±1%买盘11.80M、卖盘10.75M，失衡4.63%。",
+      "data_refs": {
+        "观测": "spot.imbalance_pct"
+      }
+    },
+    "spot_walls": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "现货大额挂单",
+      "status": "missing",
+      "analysis": "本轮未取得可核验新数据，不沿用旧快照。",
+      "data_refs": {}
+    },
+    "heatmap": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "清算热力图",
+      "status": "missing",
+      "analysis": "本轮未取得可核验新数据，不沿用旧快照。",
+      "data_refs": {}
+    },
+    "liquidations_long": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "多头实际爆仓",
+      "status": "missing",
+      "analysis": "本轮未取得可核验新数据，不沿用旧快照。",
+      "data_refs": {}
+    },
+    "liquidations_short": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "空头实际爆仓",
+      "status": "missing",
+      "analysis": "本轮未取得可核验新数据，不沿用旧快照。",
+      "data_refs": {}
+    },
+    "wallet_positions": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "巨鲸当前持仓",
+      "status": "missing",
+      "analysis": "本轮未取得可核验新数据，不沿用旧快照。",
+      "data_refs": {}
+    },
+    "wallet_events": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "巨鲸地址事件",
+      "status": "missing",
+      "analysis": "本轮未取得可核验新数据，不沿用旧快照。",
+      "data_refs": {}
+    },
+    "futures_walls": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "合约大额挂单",
+      "status": "missing",
+      "analysis": "本轮未取得可核验新数据，不沿用旧快照。",
+      "data_refs": {}
+    },
+    "spot_trades": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "现货大额成交",
+      "status": "missing",
+      "analysis": "本轮未取得可核验新数据，不沿用旧快照。",
+      "data_refs": {}
+    },
+    "spot_cvd": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "合约驱动反弹未获得现货同步支持；主动成交不等于资金转账。",
+      "title": "现货 CVD",
+      "status": "available",
+      "analysis": "截止10:15的4h连续5m主动成交序列，累计从窗口起点归零。",
+      "data_refs": {
+        "观测": "cvd_series"
+      }
+    },
+    "futures_cvd": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "合约驱动反弹未获得现货同步支持；主动成交不等于资金转账。",
+      "title": "合约 CVD",
+      "status": "available",
+      "analysis": "截止10:15的4h连续5m主动成交序列，累计从窗口起点归零。",
+      "data_refs": {
+        "观测": "cvd_series"
+      }
+    },
+    "oi_btc": {
+      "signal": "neutral",
+      "confidence": "low",
+      "risk": "历史接口403，不能判断最新1h/24h增减。",
+      "title": "BTC 数量持仓",
+      "status": "available",
+      "analysis": "币安USD-M BTCUSDT OI 110,281.244 BTC。",
+      "data_refs": {
+        "观测": "oi_by_exchange"
+      }
+    },
+    "funding_percentile": {
+      "signal": "unknown",
+      "confidence": "unknown",
+      "risk": "未采集，不参与判断。",
+      "title": "资金费率分位",
+      "status": "missing",
+      "analysis": "刷新对应历史或比率API返回HTTP403，本轮缺失。",
+      "data_refs": {}
+    },
+    "price_absorption": {
+      "signal": "mixed",
+      "confidence": "low",
+      "risk": "单一交易所样本，分档金额有舍入，无法确定交易者身份。",
+      "title": "关键价位成交与吸收",
+      "status": "partial",
+      "analysis": "未收盘 · 当前柱主动卖出占优，44,620成交最密集；价格靠近低点，尚不能确认买方吸收。",
+      "data_refs": {
+        "分价成交": "price_absorption",
+        "来源": "footprint.url"
+      }
+    }
+  },
+  "forecasts": [
+    {
+      "horizon": "15m",
+      "base": "等待10:30收盘，44,620当前POC附近卖压待消化。",
+      "bull": "收回44,660且现货主动净买恢复，才支持再试44,800。",
+      "bear": "跌破44,550，关注44,500及44,400；不直接追空。"
+    },
+    {
+      "horizon": "1h",
+      "base": "优先等待回踩：候选现货44,500–44,550；先下探再15m收回44,550且现货净买转正，随后回踩守住才触发。",
+      "bull": "示例44,550成交，失效44,350，卖出参考44,800/45,000；毛收益风险比1.25/2.25，费用和滑点会降低。",
+      "bear": "44,400跌破并反抽不过时，仅已有现货者考虑部分永续空单对冲；目标44,150附近，重回44,550解除，保留未覆盖现货方向风险。"
+    },
+    {
+      "horizon": "4h",
+      "base": "候选突破回踩现货44,780–44,820：必须15m收上44,800且现货净买增加，再回踩守住。",
+      "bull": "目标45,000/45,200；示例44,800成交、失效44,650，毛收益风险比1.33/2.67。45,200是情景止盈参考，不是已证实阻力。",
+      "bear": "跌破44,400转弱，44,127再失守观察43,675；对冲需考虑保证金、强平、费率和基差。"
+    },
+    {
+      "horizon": "24h",
+      "base": "弱势修复，日内方案11:15到期，每15m复核；目标先到、跳过区间或信号反转即取消。",
+      "bull": "45,000收复且现货持续净买才支持更强修复。",
+      "bear": "43,675失守须重新取数，不推测旧清算热区必达。"
+    },
+    {
+      "horizon": "3-7d",
+      "base": "缺完整日线结构，不作中期方向下注。",
+      "bull": "无现货时等量买现货+空线性永续近似抵消涨跌，不因正费率就建立双腿。",
+      "bear": "比较手续费、滑点、资金费率与基差；不给个人仓位杠杆，止损存在滑点和无法按价成交风险。"
+    }
+  ],
+  "disclaimer": "市场状态评估，仅供研究，不构成投资建议。",
+  "report_id": "btc-20261216T021659Z-v22",
+  "data_quality": {
+    "missing": [
+      "oi_change",
+      "accounts",
+      "top_positions",
+      "spot_walls",
+      "heatmap",
+      "liquidations_long",
+      "liquidations_short",
+      "wallet_positions",
+      "wallet_events",
+      "futures_walls",
+      "spot_trades",
+      "funding_percentile"
+    ],
+    "partial": [
+      "support",
+      "resistance",
+      "oi",
+      "funding",
+      "basis",
+      "price_absorption"
+    ]
+  }
+}
